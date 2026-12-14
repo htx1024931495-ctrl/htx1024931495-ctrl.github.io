@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <link rel="icon" href="data:,">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>云游泰山</title>
+  <style>
+    /* ===== 基础重置（原来由 Tailwind 提供）===== */
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border: 0 solid;
+    }
+
+    html {
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+      tab-size: 4;
+      font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+      font-feature-settings: normal;
+      font-variation-settings: normal;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      line-height: inherit;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-size: inherit;
+      font-weight: inherit;
+    }
+
+    a {
+      color: inherit;
+      -webkit-text-decoration: inherit;
+      text-decoration: inherit;
+    }
+
+    b,
+    strong {
+      font-weight: bolder;
+    }
+
+    small {
+      font-size: 80%;
+    }
+
+    ol,
+    ul,
+    menu {
+      list-style: none;
+    }
+
+    img,
+    svg,
+    video,
+    canvas,
+    audio,
+    iframe,
+    embed,
+    object {
+      display: block;
+      vertical-align: middle;
+    }
+
+    img,
+    video {
+      max-width: 100%;
+      height: auto;
+    }
+
+    button,
+    input,
+    select,
+    optgroup,
+    textarea,
+    ::file-selector-button {
+      font: inherit;
+      font-feature-settings: inherit;
+      font-variation-settings: inherit;
+      letter-spacing: inherit;
+      color: inherit;
+      border-radius: 0;
+      background-color: transparent;
+      opacity: 1;
+    }
+
+    ::placeholder {
+      opacity: 1;
+    }
+
+    @supports (not (-webkit-appearance: -apple-pay-button)) or (contain-intrinsic-size: 1px) {
+      ::placeholder {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+
+    button,
+    input:where([type='button'], [type='reset'], [type='submit']),
+    ::file-selector-button {
+      appearance: button;
+    }
+
+    [hidden]:where(:not([hidden='until-found'])) {
+      display: none !important;
+    }
+
+    @font-face {
+      font-family: 'Inter:Regular';
+      src: url('https://static.figma.com/font/Inter_1') format('woff2');
+      font-style: normal;
+      font-weight: 400;
+    }
+
+    @font-face {
+      font-family: 'Inter:Semi Bold';
+      src: url('https://static.figma.com/font/Inter_1') format('woff2');
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    @font-face {
+      font-family: 'Noto Sans JP:Bold';
+      src: url('https://static.figma.com/font/NotoSansJP-VF_2') format('woff2');
+      font-style: normal;
+      font-weight: 700;
+    }
+
+    @font-face {
+      font-family: 'Noto Sans JP:Regular';
+      src: url('https://static.figma.com/font/NotoSansJP-VF_2') format('woff2');
+      font-style: normal;
+      font-weight: 400;
+    }
+
+    @font-face {
+      font-family: 'Noto Sans KR:Regular';
+      src: url('https://static.figma.com/font/NotoSansKR-VF_2') format('woff2');
+      font-style: normal;
+      font-weight: 400;
+    }
+
+    @font-face {
+      font-family: 'Noto Sans Math:Regular';
+      src: url('https://static.figma.com/font/NotoSansMath-Regular_1') format('woff2');
+      font-style: normal;
+      font-weight: 400;
+    }
+
+    @font-face {
+      font-family: 'Noto Sans SC:Bold';
+      src: url('https://static.figma.com/font/NotoSansSC-VF_2') format('woff2');
+      font-style: normal;
+      font-weight: 700;
+    }
+
+    @font-face {
+      font-family: 'Noto Sans SC:Regular';
+      src: url('https://static.figma.com/font/NotoSansSC-VF_2') format('woff2');
+      font-style: normal;
+      font-weight: 400;
+    }
+
+    @font-face {
+      font-family: 'Noto Sans Symbols2:Regular';
+      src: url('https://static.figma.com/font/NotoSansSymbols2-Regular_5') format('woff2');
+      font-style: normal;
+      font-weight: 400;
+    }
+
+    @font-face {
+      font-family: 'Noto Sans Symbols:Regular';
+      src: url('https://static.figma.com/font/NotoSansSymbols-VF_2') format('woff2');
+      font-style: normal;
+      font-weight: 400;
+    }
+
+    @font-face {
+      font-family: 'Noto Sans:Regular';
+      src: url('https://static.figma.com/font/NotoSans-VF_3') format('woff2');
+      font-style: normal;
+      font-weight: 400;
+    }
+
+    @font-face {
+      font-family: 'Noto Serif SC:Bold';
+      src: url('https://static.figma.com/font/NotoSerifSC-VF_3') format('woff2');
+      font-style: normal;
+      font-weight: 700;
+    }
+
+    @font-face {
+      font-family: 'Noto Serif SC:Regular';
+      src: url('https://static.figma.com/font/NotoSerifSC-VF_3') format('woff2');
+      font-style: normal;
+      font-weight: 400;
+    }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    :focus-visible {
+      outline: 2px solid #bd651e;
+      outline-offset: 4px;
+    }
+
+    body:has(dialog[open]) {
+      overflow: hidden;
+    }
+
+    .taishan-page {
+      --sans: 'Inter:Regular', 'Noto Sans SC:Regular', 'Noto Sans:Regular', sans-serif;
+      --sans-semibold: 'Inter:Semi Bold', 'Noto Sans SC:Bold', 'Noto Sans:Regular', sans-serif;
+      --serif: 'Noto Serif SC:Regular', serif;
+      --serif-bold: 'Noto Serif SC:Bold', serif;
+      container-type: inline-size;
+      font-family: var(--sans);
+    }
+
+    .page-width {
+      width: 85%;
+      margin-inline: auto;
+    }
+
+    .site-header {
+      min-height: 92px;
+      display: grid;
+      grid-template-columns: minmax(80px, 42%) 1fr auto;
+      align-items: start;
+    }
+
+    :lang(en) .site-header {
+      grid-template-columns: minmax(80px, 30%) 1fr auto;
+    }
+
+    .site-nav {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(max-content, 1fr));
+      gap: clamp(5px, 1.1cqw, 16px);
+      padding-top: 12px;
+    }
+
+    .nav-item {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 44px;
+      min-width: 44px;
+      cursor: pointer;
+      color: #9e998c;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .nav-item:hover,
+    .nav-current {
+      color: #ede8db;
+    }
+
+    .nav-current {
+      font-family: var(--sans-semibold);
+      font-weight: 600;
+    }
+
+    .nav-current::after {
+      content: '';
+      position: absolute;
+      top: calc(100% + 5px);
+      left: 3px;
+      height: 2px;
+      width: 40px;
+      background: #8f261c;
+    }
+
+    .header-tools {
+      margin-left: clamp(6px, 3.25cqw, 47px);
+      padding-top: 19px;
+    }
+
+    .search-trigger {
+      font: 23px/normal var(--serif), 'Noto Sans Symbols2:Regular', 'Noto Sans Math:Regular';
+      color: #ede8db;
+    }
+
+    .language-trigger {
+      font-size: 11px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 40.45%);
+    }
+
+    .eyebrow {
+      color: #8f261c;
+      font: 600 12px/normal var(--sans-semibold);
+      white-space: pre-wrap;
+    }
+
+    .hero-eyebrow {
+      font-size: 13px;
+    }
+
+    .hero-grid {
+      min-height: 52.78cqw;
+      padding-block: 2.5cqw 4.51cqw;
+    }
+
+    .hero-copy {
+      padding-block: 1.53cqw 3.12cqw;
+      padding-right: 2cqw;
+    }
+
+    .hero-title {
+      margin-top: 2.3cqw;
+      font: 700 clamp(30px, 3.75cqw, 54px)/normal var(--serif-bold);
+    }
+
+    .hero-description {
+      margin-top: 0.35cqw;
+      color: #ded6c4;
+      font: 400 18px/normal var(--serif);
+    }
+
+    .heritage-note {
+      margin-top: auto;
+      padding-top: 2rem;
+      color: #d6c4a1;
+      font: 600 11px/normal var(--sans-semibold);
+      white-space: pre-wrap;
+    }
+
+    .section-title {
+      font: 700 clamp(24px, 2.36cqw, 34px)/normal var(--serif-bold);
+    }
+
+    .section-description {
+      color: #615e57;
+      font: 400 16px/normal var(--serif);
+    }
+
+    .art-trigger {
+      display: block;
+      position: relative;
+      overflow: hidden;
+      cursor: zoom-in;
+      align-self: start;
+    }
+
+    .art-trigger>* {
+      position: absolute;
+      inset: 0 auto auto 0;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .art-trigger:hover {
+      box-shadow: 0 0 0 2px #a25c32;
+    }
+
+    .hero-art {
+      aspect-ratio: 495 / 659;
+      width: 100%;
+    }
+
+    .route-grid {
+      min-height: 48.2cqw;
+      padding-block: 1.39cqw 2.36cqw;
+    }
+
+    .route-copy {
+      padding-top: 4.03cqw;
+      padding-right: 2cqw;
+    }
+
+    .route-heading {
+      margin-top: 11cqw;
+    }
+
+    .route-art {
+      aspect-ratio: 480 / 640;
+      width: 96.97%;
+      justify-self: end;
+    }
+
+    .landmarks-grid {
+      grid-template-columns: minmax(0, 40.6%) minmax(0, 1fr);
+      gap: 2.5cqw;
+      padding-block: 5.42cqw 5.21cqw;
+      min-height: 38.89cqw;
+    }
+
+    .landmarks-label {
+      margin: 0 0 1.25cqw 5px;
+    }
+
+    .landmarks-art {
+      aspect-ratio: 497 / 373;
+      width: 100%;
+    }
+
+    .landmarks-copy {
+      padding-top: 2.36cqw;
+      padding-bottom: 2.5cqw;
+      text-align: right;
+    }
+
+    .landmarks-note {
+      margin-top: auto;
+      padding-top: 2rem;
+      color: #ded6c4;
+      font: 400 22px/normal var(--serif);
+    }
+
+    .guide-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 48.9%);
+      gap: 2cqw;
+      min-height: 38.47cqw;
+      padding-block: 5.42cqw 7.1cqw;
+    }
+
+    .guide-copy {
+      padding-left: 5px;
+    }
+
+    .guide-copy .eyebrow {
+      margin-bottom: 1.0cqw;
+    }
+
+    .action-link {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      color: #8f261c;
+      cursor: pointer;
+      font: 600 14px/normal var(--sans-semibold);
+      white-space: pre-wrap;
+    }
+
+    .action-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .guide-link {
+      margin-top: auto;
+    }
+
+    .guide-art {
+      margin-top: 5.35cqw;
+      width: 100%;
+      aspect-ratio: 600 / 244;
+    }
+
+    .guide-art img {
+      height: 370.16%;
+      object-fit: fill;
+    }
+
+    .sunrise {
+      height: 21.11cqw;
+    }
+
+    .sunrise-image {
+      top: -27.22cqw;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .footer-inner {
+      padding-block: 1.94cqw 1.81cqw;
+    }
+
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .footer-copy {
+      font-size: 16px;
+      line-height: 19.5px;
+    }
+
+    .hotline {
+      display: inline-flex;
+      align-items: center;
+      margin-left: 1.4em;
+      white-space: nowrap;
+    }
+
+    .footer-badges {
+      width: 27.2%;
+      aspect-ratio: 333 / 61.35;
+    }
+
+    .footer-divider {
+      margin-top: 2.1cqw;
+      padding-block: 1px;
+    }
+
+    .footer-divider img {
+      transform: rotate(-0.09deg);
+    }
+
+    .detail-dialog {
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      max-height: 90dvh;
+      width: min(560px, calc(100% - 32px));
+      overflow: auto;
+      overscroll-behavior: contain;
+      border: 1px solid #b9ae98;
+      background: #ebe5d6;
+      color: #1f211f;
+    }
+
+    .detail-dialog-art {
+      width: fit-content;
+      min-width: min(310px, calc(100% - 32px));
+      max-width: min(920px, calc(100% - 32px));
+    }
+
+    .detail-dialog::backdrop {
+      background: rgb(20 22 19 / 78%);
+    }
+
+    @media (max-width: 1100px) {
+
+      .site-header,
+      :lang(en) .site-header {
+        grid-template-columns: minmax(80px, 1fr) auto auto;
+      }
+
+      .landmarks-grid {
+        gap: 4cqw;
+      }
+
+      .footer-copy {
+        font-size: 14px;
+      }
+
+      .hotline {
+        margin-left: 0.5em;
+      }
+    }
+
+    @media (max-width: 850px) {
+      .page-width {
+        width: calc(100% - 36px);
+      }
+
+      .site-header,
+      :lang(en) .site-header {
+        grid-template-columns: 1fr auto;
+        min-height: auto;
+        padding-top: 8px;
+      }
+
+      .header-tools {
+        padding-top: 0;
+      }
+
+      .nav-item,
+      .language-trigger {
+        justify-content: center;
+        font-size: 14px;
+      }
+
+      .search-trigger {
+        font-size: 23px;
+      }
+
+      .site-nav {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        column-gap: 8px;
+        row-gap: 0;
+        padding: 2px 0 8px;
+      }
+
+      .nav-current::after {
+        top: auto;
+        bottom: 2px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .feature-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        padding-block: 32px;
+      }
+
+      .hero-copy,
+      .route-copy,
+      .landmarks-copy,
+      .guide-copy {
+        padding: 0;
+      }
+
+      .hero-title {
+        margin-top: 15px;
+      }
+
+      .hero-description {
+        margin-top: 12px;
+      }
+
+      .heritage-note {
+        padding-top: 18px;
+      }
+
+      .route-heading {
+        margin-top: 14px;
+      }
+
+      .art-trigger {
+        width: 100%;
+      }
+
+      .landmarks-label {
+        margin: 0 0 14px;
+      }
+
+      .landmarks-copy {
+        text-align: left;
+      }
+
+      .landmarks-note {
+        padding-top: 16px;
+        font-size: 18px;
+      }
+
+      .guide-copy .eyebrow {
+        margin-bottom: 14px;
+      }
+
+      .guide-art {
+        margin: 0;
+      }
+
+      .guide-link {
+        margin-top: 12px;
+      }
+
+      .sunrise {
+        height: 30cqw;
+      }
+
+      .footer-inner {
+        padding-block: 20px;
+      }
+
+      .footer-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .footer-badges {
+        width: min(100%, 333px);
+      }
+
+      .hotline {
+        margin: 0;
+      }
+
+      .footer-divider {
+        margin-top: 18px;
+      }
+    }
+
+    /* ===== 原来写在 class 里的 Tailwind 工具类，改成普通 CSS =====
+       (原 Tailwind 里 text-sm / text-base 等同时会带 line-height，这里一并写出) */
+    .taishan-page {
+      min-height: 100dvh;
+      background: #ebe5d6;
+    }
+
+    .top-header {
+      background: #1f211f;
+      color: #ede8db;
+    }
+
+    .site-footer {
+      background: #212a26;
+      color: #fff;
+    }
+
+    .sec-explore {
+      background: #2b2e29;
+      color: #ede8db;
+    }
+
+    .sec-route {
+      background: #ebe5d6;
+      color: #1f211f;
+    }
+
+    .sec-landmarks {
+      background: #1f211f;
+      color: #ede8db;
+    }
+
+    .sec-guide {
+      background: #ded6c4;
+      color: #1f211f;
+    }
+
+    .brand {
+      display: inline-flex;
+      min-height: 2.75rem;
+      width: fit-content;
+      flex-direction: column;
+      justify-content: center;
+      align-self: center;
+    }
+
+    .brand-name {
+      font-family: var(--serif-bold);
+      font-size: 26px;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+
+    .brand-sub {
+      padding-left: 1px;
+      font-size: 10px;
+      color: #9e998c;
+    }
+
+    .header-tools {
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .landmarks-copy {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .guide-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .line {
+      display: block;
+    }
+
+    .section-description {
+      margin-top: clamp(12px, 1.18cqw, 17px);
+    }
+
+    .art-img {
+      display: block;
+      width: 100%;
+    }
+
+    .hotline:hover {
+      text-decoration: underline;
+    }
+
+    .sunrise {
+      position: relative;
+      overflow: hidden;
+      background: #1f211f;
+    }
+
+    .sunrise-image {
+      position: absolute;
+      left: 0;
+      width: 100%;
+    }
+
+    .footer-divider {
+      overflow: hidden;
+    }
+
+    .divider-img {
+      margin-inline: auto;
+      max-width: none;
+    }
+
+    /* 图片加载失败时的占位 */
+    .picture-fallback {
+      display: grid;
+      place-items: center;
+      background: #454139;
+      padding: 0.75rem;
+      text-align: center;
+      font-size: 0.875rem;
+      line-height: calc(1.25 / 0.875);
+      color: #fff;
+    }
+
+    /* 弹窗 */
+    .dialog-body {
+      padding: 1.25rem;
+    }
+
+    .dialog-head {
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .dialog-title {
+      font-family: var(--serif-bold);
+      font-size: 1.5rem;
+      line-height: calc(2 / 1.5);
+      font-weight: 700;
+    }
+
+    .dialog-close {
+      margin-top: -0.5rem;
+      display: grid;
+      width: 2.75rem;
+      height: 2.75rem;
+      flex-shrink: 0;
+      cursor: pointer;
+      place-items: center;
+      border-radius: 0.25rem;
+      font-size: 1.5rem;
+      line-height: calc(2 / 1.5);
+    }
+
+    .dialog-close:hover {
+      background: #ded6c4;
+    }
+
+    .dialog-art {
+      margin-inline: auto;
+      display: block;
+      max-height: 70dvh;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .search-label {
+      display: block;
+      font-size: 0.875rem;
+      line-height: calc(1.25 / 0.875);
+      font-weight: 600;
+    }
+
+    .search-input {
+      margin-top: 0.5rem;
+      min-height: 2.75rem;
+      width: 100%;
+      border-radius: 0.25rem;
+      border: 1px solid #615e57;
+      background: #fff;
+      padding-inline: 0.75rem;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #1f211f;
+    }
+
+    .search-status {
+      margin-block: 0.75rem;
+      font-size: 0.875rem;
+      line-height: calc(1.25 / 0.875);
+    }
+
+    .results> :not(:last-child) {
+      border-bottom: 1px solid #b9ae98;
+    }
+
+    .result-btn {
+      min-height: 2.75rem;
+      width: 100%;
+      cursor: pointer;
+      padding-block: 0.75rem;
+      text-align: left;
+    }
+
+    .result-btn:hover {
+      color: #8f261c;
+    }
+
+    .result-title {
+      display: block;
+      font-size: 1rem;
+      line-height: 1.5;
+      font-weight: 600;
+    }
+
+    .result-text {
+      margin-top: 0.25rem;
+      display: block;
+      font-size: 0.875rem;
+      line-height: calc(1.25 / 0.875);
+      color: #514e47;
+    }
+
+    .no-match {
+      font-size: 0.875rem;
+      line-height: calc(1.25 / 0.875);
+    }
+
+    .topic-item {
+      margin-bottom: 1.25rem;
+    }
+
+    .topic-title {
+      font-size: 1.125rem;
+      line-height: calc(1.75 / 1.125);
+      font-weight: 700;
+    }
+
+    .topic-text {
+      margin-top: 0.25rem;
+      font-size: 1rem;
+      line-height: 1.625;
+      color: #514e47;
+    }
+
+    @media (min-width: 640px) {
+      .dialog-body {
+        padding: 1.75rem;
+      }
+    }
+
+    /* 导航栏固定 */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    #explore,
+    #route,
+    #landmarks,
+    #guide {
+      scroll-margin-top: 92px;
+    }
+
+    /* 两侧滑入 */
+    main {
+      overflow-x: clip;
+    }
+
+    .slide-left,
+    .slide-right {
+      opacity: 0;
+      transition: opacity .9s ease, translate .9s ease;
+    }
+
+    .slide-left {
+      translate: -80px 0;
+    }
+
+    .slide-right {
+      translate: 80px 0;
+    }
+
+    .slide-left.show,
+    .slide-right.show {
+      opacity: 1;
+      translate: 0 0;
+    }
+  </style>
+  <style id="ts-nav">
+    html body .ts-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: block;
+      width: 100%;
+      height: 92px;
+      min-height: 0;
+      padding: 0;
+      background: #1f211f;
+      color: #ede8db;
+      font: 400 13px/1.5 "Inter:Regular", "Noto Sans SC:Regular", sans-serif;
+      letter-spacing: normal
+    }
+
+    html body .ts-header * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      line-height: 1.5;
+      letter-spacing: normal;
+      text-shadow: none
+    }
+
+    html body .ts-header .ts-inner {
+      display: flex;
+      align-items: center;
+      width: 85%;
+      max-width: 1440px;
+      height: 92px;
+      margin: 0 auto;
+      gap: 2vw
+    }
+
+    html body .ts-header .ts-brand {
+      display: flex;
+      flex-direction: column;
+      margin-right: auto;
+      color: #ede8db;
+      text-decoration: none
+    }
+
+    html body .ts-header .ts-brand b {
+      font: 700 26px/1.3 "Noto Serif SC:Bold", serif
+    }
+
+    html body .ts-header .ts-brand small {
+      font-size: 10px;
+      color: #9e998c
+    }
+
+    html body .ts-header .ts-menu {
+      display: flex;
+      gap: clamp(4px, 2vw, 32px)
+    }
+
+    html body .ts-header .ts-link,
+    html body .ts-header .ts-tool {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      min-height: 0;
+      border: 0;
+      background: none;
+      color: #9e998c;
+      font: 400 13px/1.5 "Inter:Regular", "Noto Sans SC:Regular", sans-serif;
+      white-space: nowrap;
+      text-decoration: none;
+      cursor: pointer
+    }
+
+    html body .ts-header .ts-link {
+      min-width: 72px
+    }
+
+    html body .ts-header .ts-link:hover,
+    html body .ts-header .ts-link[aria-current] {
+      color: #ede8db
+    }
+
+    html body .ts-header .ts-link[aria-current]::after {
+      content: "";
+      position: absolute;
+      inset: auto auto 0 50%;
+      translate: none;
+      transform: none;
+      width: 40px;
+      height: 2px;
+      margin-left: -20px;
+      background: #8f261c
+    }
+
+    html body .ts-header .ts-tools {
+      display: flex;
+      width: 108px;
+      justify-content: flex-end;
+      gap: 4px
+    }
+
+    html body .ts-header .ts-search {
+      width: 44px;
+      font-size: 23px;
+      color: #ede8db
+    }
+
+    html body .ts-header .ts-lang {
+      width: 60px;
+      font-size: 11px
+    }
+
+    section[id],
+    #view,
+    #panorama {
+      scroll-margin-top: 92px
+    }
+
+    @media(max-width:850px) {
+
+      html body .ts-header,
+      html body .ts-header .ts-inner {
+        height: 112px
+      }
+
+      html body .ts-header .ts-inner {
+        width: 92%;
+        flex-wrap: wrap;
+        align-content: center;
+        gap: 0
+      }
+
+      html body .ts-header .ts-menu {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 0
+      }
+
+      html body .ts-header .ts-link {
+        min-width: 0
+      }
+
+      section[id],
+      #view,
+      #panorama {
+        scroll-margin-top: 112px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="taishan-page">
+    <header class="ts-header">
+      <div class="ts-inner">
+        <a class="ts-brand" href="#explore" aria-label="泰山，返回顶部" data-label-zh="泰山，返回顶部"
+          data-label-en="Taishan, back to top"><b>泰山</b><small>TAISHAN</small></a>
+        <nav class="ts-menu" aria-label="主导航" data-label-zh="主导航" data-label-en="Main navigation">
+          <a class="ts-link" href="../shouye/shouye.html" data-zh="首页" data-en="Home">首页</a>
+          <a class="ts-link" href="../taishanyinxiang/taishanyinxiang.html" data-zh="泰山印象"
+            data-en="Impressions of Taishan">泰山印象</a>
+          <a class="ts-link" href="../wenhuayichan/wenhuayichan.html" data-zh="文化遗产"
+            data-en="Cultural heritage">文化遗产</a>
+          <a class="ts-link" href="../lishirenwu/lishirenwu.html" data-zh="历史人物" data-en="Historical figures">历史人物</a>
+          <a class="ts-link" href="yunyoutaishan.html" aria-current="page" data-zh="云游泰山" data-en="Explore">云游泰山</a>
+        </nav>
+        <div class="ts-tools">
+          <button class="ts-tool ts-search" id="search-btn" type="button" aria-label="搜索" aria-haspopup="dialog"
+            data-label-zh="搜索" data-label-en="Search">⌕</button>
+          <button class="ts-tool ts-lang" id="lang-btn" type="button" aria-label="切换到英语" data-label-zh="切换到英语"
+            data-label-en="Switch to Chinese">中 / EN</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="explore" tabindex="-1" class="sec-explore">
+        <div class="page-width feature-grid hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow hero-eyebrow">04 · EXPLORE TAISHAN</p>
+            <h1 class="hero-title"><span class="line" data-zh="循着山径"
+                data-en="Follow the mountain trail">循着山径</span><span class="line" data-zh="开启一场云端漫游"
+                data-en="And explore Taishan online">开启一场云端漫游</span></h1>
+            <p class="hero-description" data-zh="从山门到岱顶，沿着经典路线认识泰山的地标、古迹与风景。"
+              data-en="From the mountain gate to the summit, follow the classic trail through Mount Taishan’s landmarks, historic sites and scenery.">
+              从山门到岱顶，沿着经典路线认识泰山的地标、古迹与风景。</p>
+            <p class="heritage-note">TAISHAN / CULTURE / HERITAGE</p>
+          </div>
+          <button type="button" class="art-trigger hero-art" data-art="hero" aria-haspopup="dialog"
+            aria-label="查看大图：泰山山水画" data-label-zh="查看大图：泰山山水画"
+            data-label-en="View image: Mount Taishan in paintings"><img src="images/taishan-landscape-painting.png"
+              alt="泰山山水画" data-alt-zh="泰山山水画" data-alt-en="Mount Taishan in paintings" class="art-img"
+              data-pic /></button>
+        </div>
+      </section>
+
+      <section id="route" tabindex="-1" class="sec-route">
+        <div class="page-width feature-grid route-grid">
+          <div class="route-copy">
+            <p class="eyebrow">01 / ROUTE</p>
+            <div class="route-heading">
+              <h2 class="section-title" data-zh="经典登山路线 · 一步一景" data-en="The classic trail · A new view at every step">
+                经典登山路线 · 一步一景</h2>
+              <p class="section-description" data-zh="以红门路线为线索，串联山门、石阶、古建筑与岱顶景观。"
+                data-en="Follow the Red Gate route past gateways, stone steps and historic buildings to the views from the summit.">
+                以红门路线为线索，串联山门、石阶、古建筑与岱顶景观。</p>
+            </div>
+          </div>
+          <button type="button" class="art-trigger route-art" data-art="route" aria-haspopup="dialog"
+            aria-label="查看大图：泰山旅游地图" data-label-zh="查看大图：泰山旅游地图"
+            data-label-en="View image: Illustrated map of Mount Taishan"><img src="images/taishan-tourist-map.png"
+              alt="泰山旅游地图" data-alt-zh="泰山旅游地图" data-alt-en="Illustrated map of Mount Taishan" class="art-img"
+              data-pic /></button>
+        </div>
+      </section>
+
+      <section id="landmarks" tabindex="-1" class="sec-landmarks">
+        <div class="page-width feature-grid landmarks-grid">
+          <div>
+            <p class="eyebrow landmarks-label">02 / LANDMARKS</p>
+            <button type="button" class="art-trigger landmarks-art" data-art="landmarks" aria-haspopup="dialog"
+              aria-label="查看大图：泰山沿途古建筑" data-label-zh="查看大图：泰山沿途古建筑"
+              data-label-en="View image: Historic gateway along the trail"><img
+                src="images/historic-gateway-old-photo.png" alt="泰山沿途古建筑" data-alt-zh="泰山沿途古建筑"
+                data-alt-en="Historic gateway along the trail" class="art-img" data-pic /></button>
+          </div>
+          <div class="landmarks-copy">
+            <div>
+              <h2 class="section-title" data-zh="沿途地标 · 山中寻迹" data-en="Landmarks · Traces in the mountains">沿途地标 · 山中寻迹
+              </h2>
+              <p class="section-description" data-zh="通过地标介绍与路线提示，了解每一处景点背后的自然与人文故事。"
+                data-en="Discover the natural and cultural stories behind the landmarks along the route.">
+                通过地标介绍与路线提示，了解每一处景点背后的自然与人文故事。</p>
+            </div>
+            <p class="landmarks-note">
+              <span class="line" data-zh="从山川形胜到人文遗存，"
+                data-en="From mountain scenery to traces of the past,">从山川形胜到人文遗存，</span>
+              <span class="line" data-zh="每一处细节都连接着一段历史。"
+                data-en="every detail tells part of the story.">每一处细节都连接着一段历史。</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="guide" tabindex="-1" class="sec-guide">
+        <div class="page-width feature-grid guide-grid">
+          <div class="guide-copy">
+            <p class="eyebrow">03 / GUIDE</p>
+            <div>
+              <h2 class="section-title" data-zh="云游导览 · 行前准备" data-en="Visitor guide · Before you go">云游导览 · 行前准备</h2>
+              <p class="section-description" data-zh="了解登山季节、游览节奏与基础提示，让线上浏览成为真实出行的起点。"
+                data-en="Read about the seasons, pacing and practical tips before turning your virtual visit into a real one.">
+                了解登山季节、游览节奏与基础提示，让线上浏览成为真实出行的起点。</p>
+            </div>
+            <button type="button" id="guide-btn" class="action-link guide-link" aria-haspopup="dialog" data-zh="继续阅读  →"
+              data-en="Continue reading  →">继续阅读 →</button>
+          </div>
+          <button type="button" class="art-trigger guide-art" data-art="guide" aria-haspopup="dialog"
+            aria-label="查看大图：泰山旅游攻略" data-label-zh="查看大图：泰山旅游攻略"
+            data-label-en="View image: Illustrated Mount Taishan travel guide"><img
+              src="images/taishan-travel-guide.png" alt="泰山旅游攻略" data-alt-zh="泰山旅游攻略"
+              data-alt-en="Illustrated Mount Taishan travel guide" class="art-img" data-pic /></button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="sunrise">
+        <img src="images/summit-sunset-panorama.png" alt="泰山日出" data-alt-zh="泰山日出"
+          data-alt-en="Sunrise over Mount Taishan" class="sunrise-image" data-pic />
+      </div>
+      <div class="page-width footer-inner">
+        <div class="footer-row">
+          <div class="footer-copy">
+            <p>Copyright 2015-2016</p>
+            <p><span data-zh="泰山风景名胜区管理委员会版权所有"
+                data-en="Mount Taishan Scenic Area Management Committee. All rights reserved.">泰山风景名胜区管理委员会版权所有</span>
+              <a class="hotline" href="tel:053896008888" data-zh="泰山服务热线:0538-96008888"
+                data-en="Visitor hotline: 0538-96008888">泰山服务热线:0538-96008888</a>
+            </p>
+            <p>@鲁公网安备 37091102000332号</p>
+            <p>鲁ICP备10023199号-2　 网站识别码:3709000014</p>
+          </div>
+          <img src="images/website-certification-badges.png" alt="政府网站标识与举报平台徽标" data-alt-zh="政府网站标识与举报平台徽标"
+            data-alt-en="Government website and reporting platform badges" class="footer-badges" data-pic />
+        </div>
+        <div class="footer-divider" aria-hidden="true"><img src="images/footer-divider-explore.svg" alt="" width="1220"
+            height="1" class="divider-img" data-pic /></div>
+      </div>
+    </footer>
+
+    <dialog id="dialog" class="detail-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-body">
+        <div class="dialog-head">
+          <h2 id="dialog-title" class="dialog-title"></h2>
+          <button type="button" id="dialog-close" class="dialog-close" aria-label="关闭">×</button>
+        </div>
+        <div id="dialog-content"></div>
+      </div>
+    </dialog>
+  </div>
+
+  <script>
+    (function () {
+      // ===== 数据（与原 App.tsx 一致）=====
+      var A = {
+        hero: {file: 'taishan-landscape-painting.png', title: ['泰山山水画', 'Mount Taishan in paintings']},
+        route: {file: 'taishan-tourist-map.png', title: ['泰山旅游地图', 'Illustrated map of Mount Taishan']},
+        landmarks: {file: 'historic-gateway-old-photo.png', title: ['泰山沿途古建筑', 'Historic gateway along the trail']},
+        guide: {file: 'taishan-travel-guide.png', title: ['泰山旅游攻略', 'Illustrated Mount Taishan travel guide']}
+      };
+
+      var sections = [
+        {id: 'route', label: '01 / ROUTE', title: ['经典登山路线 · 一步一景', 'The classic trail · A new view at every step'], text: ['以红门路线为线索，串联山门、石阶、古建筑与岱顶景观。', 'Follow the Red Gate route past gateways, stone steps and historic buildings to the views from the summit.'], keywords: '红门 石阶 岱顶 地图 Red Gate map summit'},
+        {id: 'landmarks', label: '02 / LANDMARKS', title: ['沿途地标 · 山中寻迹', 'Landmarks · Traces in the mountains'], text: ['通过地标介绍与路线提示，了解每一处景点背后的自然与人文故事。', 'Discover the natural and cultural stories behind the landmarks along the route.'], keywords: '古建筑 古迹 南天门 文化 gate temple'},
+        {id: 'guide', label: '03 / GUIDE', title: ['云游导览 · 行前准备', 'Visitor guide · Before you go'], text: ['了解登山季节、游览节奏与基础提示，让线上浏览成为真实出行的起点。', 'Read about the seasons, pacing and practical tips before turning your virtual visit into a real one.'], keywords: '攻略 季节 交通 徒步 tips travel weather'}
+      ];
+
+      var topics = {
+        impressions: {
+          title: ['泰山印象', 'Impressions of Taishan'],
+          destination: 'route',
+          items: [{title: ['从山脚到岱顶', 'From the foothills to the summit'], text: ['从红门拾级而上，沿途可见山间林木、石刻与古建筑。登上岱顶，可俯瞰山峦与云海。', 'Follow the steps from Red Gate through wooded slopes, past rock inscriptions and historic buildings. At the summit, look across the ridges and, in the right conditions, a sea of clouds.']}]
+        },
+        heritage: {
+          title: ['文化遗产', 'Cultural heritage'],
+          destination: 'landmarks',
+          items: [{title: ['古建筑与石刻', 'Historic buildings and inscriptions'], text: ['泰山的庙宇、山门与摩崖石刻记录着历代礼仪、信仰和游览活动。沿登山路线，可以在不同地标看到这些历史留下的痕迹。', 'Temples, gateways and rock inscriptions record centuries of ritual, faith and travel. Look for these traces at landmarks along the trail.']}]
+        },
+        people: {
+          title: ['历史人物', 'Historical figures'],
+          destination: 'landmarks',
+          items: [
+            {title: ['秦始皇', 'Qin Shi Huang'], text: ['秦始皇统一六国后登泰山举行封禅。', 'After unifying the six rival states, the first Qin emperor climbed Mount Taishan to perform the Feng and Shan rites.']},
+            {title: ['杜甫', 'Du Fu'], text: ['唐代诗人杜甫在《望岳》中写下了“会当凌绝顶，一览众山小”。', 'The Tang poet Du Fu described the view from the summit in his poem “Gazing at Mount Tai.”']}
+          ]
+        },
+        guide: {
+          title: sections[2].title,
+          destination: 'route',
+          items: [
+            {title: ['出发前', 'Before you leave'], text: ['查看景区最新公告、天气和开放时间。山顶通常比山脚冷，建议带上防风保暖衣物。', 'Check current park notices, weather and opening hours. It is usually colder at the summit, so bring a warm, wind-resistant layer.']},
+            {title: ['登山途中', 'On the trail'], text: ['穿防滑鞋，带足饮用水。红门路线石阶较多，按自己的节奏行走，预留休息和返程时间。', 'Wear shoes with good grip and carry water. The Red Gate trail has many steps: take them at your own pace, with time for breaks and the return trip.']}
+          ]
+        }
+      };
+
+      // ===== 状态与元素 =====
+      var english = false;
+      var panel = null;
+      var query = '';
+      var dialog = document.getElementById('dialog');
+      var dialogTitle = document.getElementById('dialog-title');
+      var dialogContent = document.getElementById('dialog-content');
+      var closeBtn = document.getElementById('dialog-close');
+      var searchInput = null;
+      var resultsList = null;
+      var statusEl = null;
+      var noMatchEl = null;
+
+      function t(pair) {return english ? pair[1] : pair[0];}
+
+      function el(tag, className, text) {
+        var node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text != null) node.textContent = text;
+        return node;
+      }
+
+      // ===== 图片加载失败时显示文字占位 =====
+      function fallback(img) {
+        if (!img.parentNode) return;
+        var text = img.alt || '图片暂不可用 / Image unavailable';
+        var div = el('div', 'picture-fallback ' + img.className, text);
+        div.setAttribute('role', 'img');
+        div.setAttribute('aria-label', text);
+        if (img.dataset.altZh) {div.dataset.altZh = img.dataset.altZh; div.dataset.altEn = img.dataset.altEn;}
+        img.parentNode.replaceChild(div, img);
+      }
+      function watch(img) {
+        if (img.complete && img.naturalWidth === 0) fallback(img);
+        else img.addEventListener('error', function () {fallback(img);});
+      }
+      document.querySelectorAll('img[data-pic]').forEach(watch);
+
+      // ===== 页内跳转 =====
+      function navigate(id) {
+        dialog.close();
+        var target = document.getElementById(id);
+        if (!target) return;
+        window.history.pushState(null, '', '#' + id);
+        target.focus({preventScroll: true});
+        target.scrollIntoView();
+      }
+
+      // ===== 弹窗内容 =====
+      function filtered() {
+        var q = query.trim().toLowerCase();
+        return sections.filter(function (s) {
+          return [s.label].concat(s.title, s.text, [s.keywords]).join(' ').toLowerCase().indexOf(q) !== -1;
+        });
+      }
+
+      function updateResults() {
+        var list = filtered();
+        statusEl.textContent = english
+          ? list.length + ' ' + (list.length === 1 ? 'result' : 'results')
+          : '找到 ' + list.length + ' 项内容';
+        resultsList.innerHTML = '';
+        list.forEach(function (s) {
+          var li = document.createElement('li');
+          var btn = el('button', 'result-btn');
+          btn.type = 'button';
+          btn.appendChild(el('span', 'result-title', t(s.title)));
+          btn.appendChild(el('span', 'result-text', t(s.text)));
+          btn.addEventListener('click', function () {navigate(s.id);});
+          li.appendChild(btn);
+          resultsList.appendChild(li);
+        });
+        noMatchEl.hidden = list.length > 0;
+      }
+
+      function buildSearch() {
+        var label = el('label', 'search-label', t(['搜索路线、地标或导览', 'Search routes, landmarks or guides']));
+        label.htmlFor = 'site-search';
+        searchInput = el('input', 'search-input');
+        searchInput.id = 'site-search';
+        searchInput.type = 'search';
+        searchInput.value = query;
+        searchInput.placeholder = t(['试试“红门”', 'Try “Red Gate”']);
+        searchInput.addEventListener('input', function () {query = searchInput.value; updateResults();});
+        statusEl = el('p', 'search-status');
+        statusEl.setAttribute('role', 'status');
+        resultsList = el('ul', 'results');
+        noMatchEl = el('p', 'no-match', t(['没有匹配内容，请试试其他关键词。', 'No matches. Try another search term.']));
+        dialogContent.appendChild(label);
+        dialogContent.appendChild(searchInput);
+        dialogContent.appendChild(statusEl);
+        dialogContent.appendChild(resultsList);
+        dialogContent.appendChild(noMatchEl);
+        updateResults();
+      }
+
+      function buildArt(key) {
+        var image = A[key];
+        var title = t(image.title);
+        dialogTitle.textContent = title;
+        var img = new Image();
+        img.className = 'dialog-art';
+        img.alt = title;
+        img.addEventListener('error', function () {fallback(img);});
+        img.src = 'images/' + image.file;
+        dialogContent.appendChild(img);
+      }
+
+      function buildTopic(key) {
+        var topic = topics[key];
+        dialogTitle.textContent = t(topic.title);
+        topic.items.forEach(function (item) {
+          var sec = el('section', 'topic-item');
+          sec.appendChild(el('h3', 'topic-title', t(item.title)));
+          sec.appendChild(el('p', 'topic-text', t(item.text)));
+          dialogContent.appendChild(sec);
+        });
+        var link = el('button', 'action-link', topic.destination === 'route'
+          ? t(['查看登山路线 →', 'View the trail →'])
+          : t(['查看沿途地标 →', 'View landmarks →']));
+        link.type = 'button';
+        link.addEventListener('click', function () {navigate(topic.destination);});
+        dialogContent.appendChild(link);
+      }
+
+      function openPanel(next) {
+        panel = next;
+        dialogContent.innerHTML = '';
+        searchInput = resultsList = statusEl = noMatchEl = null;
+        dialog.classList.toggle('detail-dialog-art', panel.type === 'art');
+        closeBtn.setAttribute('aria-label', t(['关闭', 'Close']));
+        if (panel.type === 'search') {
+          dialogTitle.textContent = t(['搜索云游泰山', 'Search Explore Taishan']);
+          buildSearch();
+        } else if (panel.type === 'art') {
+          buildArt(panel.art);
+        } else {
+          buildTopic(panel.topic);
+        }
+        if (!dialog.open) dialog.showModal();
+        if (panel.type === 'search') searchInput.focus();
+      }
+
+      // ===== 事件 =====
+      document.getElementById('search-btn').addEventListener('click', function () {
+        query = '';
+        openPanel({type: 'search'});
+      });
+      document.querySelectorAll('[data-topic]').forEach(function (btn) {
+        btn.addEventListener('click', function () {openPanel({type: 'topic', topic: btn.dataset.topic});});
+      });
+      document.getElementById('guide-btn').addEventListener('click', function () {
+        openPanel({type: 'topic', topic: 'guide'});
+      });
+      document.querySelectorAll('[data-art]').forEach(function (btn) {
+        btn.addEventListener('click', function () {openPanel({type: 'art', art: btn.dataset.art});});
+      });
+      closeBtn.addEventListener('click', function () {dialog.close();});
+      dialog.addEventListener('close', function () {panel = null;});
+      dialog.addEventListener('click', function (e) {if (e.target === dialog) dialog.close();});
+    })();
+    (function () {
+      if (!('IntersectionObserver' in window)) return;
+
+      var left = '.hero-description, .heritage-note, .route-copy .section-description, .landmarks-art, .guide-copy .section-description, .guide-link';
+      var right = '.hero-art, .route-art, .landmarks-copy .section-description, .landmarks-note, .guide-art';
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {threshold: 0.1, rootMargin: '0px 0px -60px 0px'});
+
+      function add(selector, className) {
+        document.querySelectorAll(selector).forEach(function (el) {
+          el.classList.add(className);
+          observer.observe(el);
+        });
+      }
+      add(left, 'slide-left');
+      add(right, 'slide-right');
+    })();
+  </script>
+</body>
+
+</html>

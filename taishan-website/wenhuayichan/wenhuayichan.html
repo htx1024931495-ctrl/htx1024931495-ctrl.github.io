@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <link rel="icon" href="data:,">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>岱庙与古建｜泰山</title>
+  <style>
+    *,
+    ::before,
+    ::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border: 0 solid;
+    }
+
+    html {
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-size: inherit;
+      font-weight: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: inherit;
+    }
+
+    b,
+    strong {
+      font-weight: bolder;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    ul,
+    ol {
+      list-style: none;
+    }
+
+    button,
+    input {
+      font: inherit;
+      color: inherit;
+      background: transparent;
+      border-radius: 0;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @font-face {
+      font-family: "Inter:Regular";
+      src: url("https://static.figma.com/font/Inter_1") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap
+    }
+
+    @font-face {
+      font-family: "Noto Sans JP:Regular";
+      src: url("https://static.figma.com/font/NotoSansJP-VF_2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap
+    }
+
+    @font-face {
+      font-family: "Noto Sans KR:Regular";
+      src: url("https://static.figma.com/font/NotoSansKR-VF_2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap
+    }
+
+    @font-face {
+      font-family: "Noto Sans SC:Regular";
+      src: url("https://static.figma.com/font/NotoSansSC-VF_2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap
+    }
+
+    @font-face {
+      font-family: "Noto Serif SC:Bold";
+      src: url("https://static.figma.com/font/NotoSerifSC-VF_3") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap
+    }
+
+    @font-face {
+      font-family: "Noto Serif SC:Medium";
+      src: url("https://static.figma.com/font/NotoSerifSC-VF_3") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap
+    }
+
+    @font-face {
+      font-family: "Noto Serif SC:Regular";
+      src: url("https://static.figma.com/font/NotoSerifSC-VF_3") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap
+    }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Noto Serif SC:Regular", serif;
+    }
+
+    :focus-visible {
+      outline: 2px solid #1686a5;
+      outline-offset: 4px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    .wrap {
+      width: min(85%, 1440px);
+      margin-inline: auto;
+    }
+
+    .inter {
+      font-family: "Inter:Regular", "Noto Sans SC:Regular", sans-serif;
+    }
+
+    .bold {
+      font-family: "Noto Serif SC:Bold", serif;
+      font-weight: 700;
+    }
+
+    .medium {
+      font-family: "Noto Serif SC:Medium", serif;
+      font-weight: 500;
+    }
+
+    .hero {
+      min-height: clamp(440px, 42.85vw, 760px);
+    }
+
+    .hero-photo {
+      position: absolute;
+      z-index: -1;
+      width: 100.49%;
+      height: 154.34%;
+      max-width: none;
+      top: -29.1%;
+      object-fit: cover;
+    }
+
+    .hero p,
+    .hero h1 {
+      text-shadow: 0 1px 5px #171916, 0 1px 2px #171916;
+    }
+
+    .temple-photo {
+      width: 102.94%;
+      height: 120.49%;
+      margin-left: -1.98%;
+      max-width: none;
+      object-fit: cover;
+    }
+
+    .panorama {
+      position: relative;
+      overflow: hidden;
+      background: #303330;
+      height: clamp(190px, 21.11vw, 390px);
+    }
+
+    .panorama-photo {
+      position: absolute;
+      width: 100%;
+      height: 355.26%;
+      top: -128.95%;
+      object-fit: cover;
+    }
+
+    /* ===== 原来的 Tailwind 工具类，改成普通 CSS =====
+       (md = 宽度 ≥ 768px，lg = 宽度 ≥ 1024px，和 Tailwind 的断点一致) */
+    .page {
+      min-height: 100vh;
+      background: #fdfdfd;
+      color: #222;
+    }
+
+    .picture-fallback {
+      display: grid;
+      place-items: center;
+      background: #303330;
+      color: #fff;
+    }
+
+    /* 顶部导航 */
+    .site-header {
+      background: #1f211f;
+      color: #ede8db;
+    }
+
+    .header-inner {
+      display: flex;
+      min-height: 102px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      column-gap: 2rem;
+      padding-block: 0.75rem;
+    }
+
+    .brand {
+      display: grid;
+      min-height: 2.75rem;
+      align-content: center;
+      padding-left: 1rem;
+    }
+
+    .brand-name {
+      font-size: 26px;
+      line-height: 39px;
+    }
+
+    .brand-sub {
+      margin-top: -0.25rem;
+      font-size: 10px;
+      color: #9e9480;
+    }
+
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 0.5rem;
+    }
+
+    .nav-link {
+      position: relative;
+      display: grid;
+      min-height: 2.75rem;
+      min-width: 4rem;
+      place-items: center;
+      padding-inline: 0.5rem;
+      font-size: 13px;
+      color: #aaa597;
+    }
+
+    .nav-link:hover {
+      color: #fff;
+    }
+
+    .nav-link:not([aria-current]) .nav-underline {
+      display: none;
+    }
+
+    .nav-underline {
+      position: absolute;
+      bottom: 0;
+    }
+
+    /* 首屏 */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: #343733;
+      color: #fff;
+    }
+
+    .hero-inner {
+      position: relative;
+      padding-top: clamp(56px, 8vw, 114px);
+    }
+
+    .breadcrumb {
+      font-size: 0.875rem;
+      line-height: 22.4px;
+    }
+
+    .hero-title {
+      margin-top: 0.75rem;
+      font-size: clamp(36px, 4vw, 52px);
+      line-height: 1.6;
+    }
+
+    .hero-text {
+      margin-top: clamp(42px, 7.6vw, 110px);
+      max-width: 620px;
+      font-size: 18px;
+      line-height: 28.8px;
+    }
+
+    .lg-br {
+      display: none;
+    }
+
+    /* 寻访岱庙 */
+    .impression {
+      background: #222;
+      color: #fff;
+    }
+
+    .impression-inner {
+      display: grid;
+      align-items: center;
+      gap: 2.5rem;
+      padding-block: 4rem;
+    }
+
+    .impression-copy {
+      max-width: 380px;
+    }
+
+    .impression-title {
+      font-size: 1.5rem;
+      line-height: 38.4px;
+    }
+
+    .impression-text {
+      font-size: 1rem;
+      line-height: 25.6px;
+    }
+
+    .pill-link {
+      margin-top: 3rem;
+      display: inline-flex;
+      min-height: 3.5rem;
+      align-items: center;
+      border-radius: 9999px;
+      border: 1px solid #fff;
+      padding-inline: 2rem;
+      color: #9cb6bf;
+    }
+
+    .pill-link:hover {
+      background: #fff;
+      color: #222;
+    }
+
+    .temple-frame {
+      aspect-ratio: 523 / 557;
+      width: 100%;
+      max-width: 523px;
+      align-self: start;
+      justify-self: end;
+      overflow: hidden;
+    }
+
+    /* 核心古迹 */
+    .monuments {
+      padding-bottom: 66px;
+      padding-top: 70px;
+    }
+
+    .monuments-head {
+      display: flex;
+      flex-direction: column-reverse;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .monuments-note {
+      max-width: 375px;
+      padding-top: 0.75rem;
+      font-size: 1rem;
+      line-height: 25.6px;
+      color: #444;
+    }
+
+    .monuments-title {
+      font-size: clamp(26px, 3vw, 36px);
+      line-height: 1.4;
+    }
+
+    .monuments-sub {
+      margin-top: 2rem;
+      font-size: 1.5rem;
+      line-height: 38.4px;
+    }
+
+    .monument-grid {
+      margin-top: 52px;
+      display: grid;
+      gap: 26px;
+    }
+
+    .monument-card {
+      min-height: 152px;
+      cursor: pointer;
+      background: #e9e5da;
+      padding: 1.5rem;
+      text-align: left;
+    }
+
+    .monument-card:hover {
+      background: #ded8c9;
+    }
+
+    .card-title {
+      display: block;
+      font-size: 1.25rem;
+      line-height: 2rem;
+    }
+
+    .card-text {
+      margin-top: 11px;
+      display: block;
+      font-size: 0.875rem;
+      line-height: 22.4px;
+      color: #444;
+    }
+
+    /* 时间线 */
+    .history {
+      background: #e3dfd0;
+    }
+
+    .history-inner {
+      padding-bottom: 62px;
+      padding-top: 69px;
+    }
+
+    .history-title {
+      font-size: 34px;
+      line-height: 1.6;
+    }
+
+    .history-text {
+      margin-top: 1.25rem;
+      max-width: 375px;
+      font-size: 1rem;
+      line-height: 25.6px;
+    }
+
+    .timeline {
+      margin-top: 4rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      justify-content: space-between;
+      gap: 1.25rem;
+      border-top: 1px solid #888;
+      padding-top: 1.25rem;
+    }
+
+    .era {
+      min-height: 2.75rem;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .era:hover {
+      text-decoration: underline;
+    }
+
+    .era-name {
+      display: block;
+      font-size: 18px;
+      line-height: 28.8px;
+      color: #9c2424;
+    }
+
+    .era-text {
+      margin-top: 7px;
+      display: block;
+      font-size: 13px;
+      line-height: 20.8px;
+      color: #444;
+    }
+
+    /* 页脚 */
+    .site-footer {
+      background: #212a26;
+      color: #fff;
+    }
+
+    .footer-inner {
+      padding-block: 1.75rem;
+    }
+
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .footer-text {
+      font-size: 1rem;
+      line-height: 19.5px;
+    }
+
+    .tel {
+      display: inline-flex;
+      min-height: 2.75rem;
+      align-items: center;
+    }
+
+    .tel:hover {
+      text-decoration: underline;
+    }
+
+    .badges {
+      width: 100%;
+      max-width: 333px;
+    }
+
+    .footer-line-wrap {
+      margin-top: 1.5rem;
+      overflow: hidden;
+    }
+
+    .footer-line {
+      max-width: none;
+    }
+
+    /* 弹窗 */
+    .detail-dialog {
+      margin: auto;
+      width: min(90vw, 540px);
+      background: #f5f1e7;
+      padding: 2rem;
+      color: #222;
+    }
+
+    .detail-dialog::backdrop {
+      background: rgb(0 0 0 / 0.65);
+    }
+
+    .detail-title {
+      font-size: 1.5rem;
+      line-height: 2rem;
+    }
+
+    .detail-p {
+      line-height: 1.625;
+    }
+
+    .detail-p1 {
+      margin-top: 1rem;
+    }
+
+    .detail-p2 {
+      margin-top: 0.75rem;
+    }
+
+    .detail-close {
+      margin-top: 1.5rem;
+      min-height: 2.75rem;
+      cursor: pointer;
+      border-radius: 9999px;
+      background: #222;
+      padding-inline: 1.5rem;
+      color: #fff;
+    }
+
+    @media (min-width: 768px) {
+      .impression-inner {
+        min-height: 718px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding-block: 70px;
+      }
+
+      .impression-copy {
+        transform: translateY(2.5rem);
+      }
+
+      .pill-link {
+        margin-left: 3.5rem;
+      }
+
+      .monuments-head {
+        min-height: 148px;
+        flex-direction: row;
+      }
+
+      .monuments-sub {
+        margin-top: 0;
+      }
+
+      .monument-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .timeline {
+        margin-top: 112px;
+        display: flex;
+      }
+
+      .tel {
+        margin-left: 1.5rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .main-nav {
+        margin-right: 16%;
+      }
+
+      .nav-link {
+        width: 95px;
+      }
+
+      .lg-br {
+        display: block;
+      }
+    }
+
+    /* 导航栏固定 */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    #heritage,
+    #impression,
+    #monuments,
+    #history,
+    #view {
+      scroll-margin-top: 102px;
+    }
+
+    /* 滑入效果 */
+    main {
+      overflow-x: clip;
+    }
+
+    .slide-left,
+    .slide-right,
+    .slide-up {
+      opacity: 0;
+      transition: opacity .9s ease, translate .9s ease;
+    }
+
+    .slide-left {
+      translate: -80px 0;
+    }
+
+    .slide-right {
+      translate: 80px 0;
+    }
+
+    .slide-up {
+      translate: 0 60px;
+    }
+
+    .slide-left.show,
+    .slide-right.show,
+    .slide-up.show {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    /* 古迹卡片悬停放大 */
+    .monument-grid .monument-card {
+      transition: opacity .9s ease, translate .9s ease, scale .3s ease, box-shadow .3s ease, background-color .3s ease;
+    }
+
+    .monument-grid .monument-card:hover {
+      scale: 1.05;
+      box-shadow: 0 12px 28px #0002;
+    }
+  </style>
+  <style id="ts-nav">
+    html body .ts-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: block;
+      width: 100%;
+      height: 92px;
+      min-height: 0;
+      padding: 0;
+      background: #1f211f;
+      color: #ede8db;
+      font: 400 13px/1.5 "Inter:Regular", "Noto Sans SC:Regular", sans-serif;
+      letter-spacing: normal
+    }
+
+    html body .ts-header * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      line-height: 1.5;
+      letter-spacing: normal;
+      text-shadow: none
+    }
+
+    html body .ts-header .ts-inner {
+      display: flex;
+      align-items: center;
+      width: 85%;
+      max-width: 1440px;
+      height: 92px;
+      margin: 0 auto;
+      gap: 2vw
+    }
+
+    html body .ts-header .ts-brand {
+      display: flex;
+      flex-direction: column;
+      margin-right: auto;
+      color: #ede8db;
+      text-decoration: none
+    }
+
+    html body .ts-header .ts-brand b {
+      font: 700 26px/1.3 "Noto Serif SC:Bold", serif
+    }
+
+    html body .ts-header .ts-brand small {
+      font-size: 10px;
+      color: #9e998c
+    }
+
+    html body .ts-header .ts-menu {
+      display: flex;
+      gap: clamp(4px, 2vw, 32px)
+    }
+
+    html body .ts-header .ts-link,
+    html body .ts-header .ts-tool {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      min-height: 0;
+      border: 0;
+      background: none;
+      color: #9e998c;
+      font: 400 13px/1.5 "Inter:Regular", "Noto Sans SC:Regular", sans-serif;
+      white-space: nowrap;
+      text-decoration: none;
+      cursor: pointer
+    }
+
+    html body .ts-header .ts-link {
+      min-width: 72px
+    }
+
+    html body .ts-header .ts-link:hover,
+    html body .ts-header .ts-link[aria-current] {
+      color: #ede8db
+    }
+
+    html body .ts-header .ts-link[aria-current]::after {
+      content: "";
+      position: absolute;
+      inset: auto auto 0 50%;
+      translate: none;
+      transform: none;
+      width: 40px;
+      height: 2px;
+      margin-left: -20px;
+      background: #8f261c
+    }
+
+    html body .ts-header .ts-tools {
+      display: flex;
+      width: 108px;
+      justify-content: flex-end;
+      gap: 4px
+    }
+
+    html body .ts-header .ts-search {
+      width: 44px;
+      font-size: 23px;
+      color: #ede8db
+    }
+
+    html body .ts-header .ts-lang {
+      width: 60px;
+      font-size: 11px
+    }
+
+    section[id],
+    #view,
+    #panorama {
+      scroll-margin-top: 92px
+    }
+
+    @media(max-width:850px) {
+
+      html body .ts-header,
+      html body .ts-header .ts-inner {
+        height: 112px
+      }
+
+      html body .ts-header .ts-inner {
+        width: 92%;
+        flex-wrap: wrap;
+        align-content: center;
+        gap: 0
+      }
+
+      html body .ts-header .ts-menu {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 0
+      }
+
+      html body .ts-header .ts-link {
+        min-width: 0
+      }
+
+      section[id],
+      #view,
+      #panorama {
+        scroll-margin-top: 112px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="home" lang="zh-CN" class="page">
+    <header class="ts-header">
+      <div class="ts-inner">
+        <a class="ts-brand" href="#home" data-id="home"><b>泰山</b><small>TAISHAN</small></a>
+        <nav class="ts-menu" id="main-nav" aria-label="主导航">
+          <a class="ts-link" href="../shouye/shouye.html">首页</a>
+          <a class="ts-link" href="../taishanyinxiang/taishanyinxiang.html">泰山印象</a>
+          <a class="ts-link" href="wenhuayichan.html" aria-current="page">文化遗产</a>
+          <a class="ts-link" href="../lishirenwu/lishirenwu.html">历史人物</a>
+          <a class="ts-link" href="../yunyoutaishan/yunyoutaishan.html">云游泰山</a>
+        </nav>
+        <div class="ts-tools">
+          <button class="ts-tool ts-search" id="search-btn" type="button" aria-label="搜索">⌕</button>
+          <button class="ts-tool ts-lang" id="lang-btn" type="button" aria-label="Switch to English">中 / EN</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="heritage" class="hero">
+        <img src="images/dai-temple-city-wall.png" alt="夕阳下的岱庙城墙与宫门" class="hero-photo" data-pic />
+        <div class="wrap hero-inner">
+          <p class="breadcrumb"><a href="#home" data-id="home">首页</a> / <a href="#heritage" data-id="heritage">文化遗产</a>
+            / 岱庙与古建</p>
+          <h1 class="medium hero-title">岱庙与古建</h1>
+          <p class="hero-text">岱庙，泰山第一行宫，古代帝王封禅泰山的起点。一砖一瓦承载千年礼制，<br class="lg-br" />是中国古建筑艺术的珍贵标本。</p>
+        </div>
+      </section>
+
+      <section id="impression" class="impression">
+        <div class="wrap impression-inner">
+          <div class="impression-copy">
+            <h2 class="bold impression-title">寻访岱庙，触摸千年宫殿</h2>
+            <p class="impression-text">一座岱庙，承载千年的礼制、信仰与诗意。从岱庙云海，到摩崖石刻，走近泰山，读懂中华文明的精神高度。</p>
+            <a href="#monuments" class="pill-link">探索更多古迹</a>
+          </div>
+          <div class="temple-frame">
+            <img src="images/dai-temple-eaves-lanterns.png" alt="岱庙宫殿屋檐与红灯笼" class="temple-photo" data-pic />
+          </div>
+        </div>
+      </section>
+
+      <section id="monuments" class="wrap monuments">
+        <div class="monuments-head">
+          <p class="monuments-note">岱庙石刻，是山体上的历史档案。它们记录帝王封禅、名士登临，也留下了汉字在山石之间跨越千年的回响。</p>
+          <h2 class="bold monuments-title">宫阙藏千年，古建见山河</h2>
+        </div>
+        <h3 class="bold monuments-sub">核心古迹</h3>
+        <div class="monument-grid">
+          <button type="button" class="monument-card" aria-haspopup="dialog" data-detail="0">
+            <span class="bold card-title">天贶殿</span>
+            <span class="card-text">岱庙主殿，中国古代三大宫殿式建筑之一，巨幅壁画《泰山神启跸回銮图》保存至今。</span>
+          </button>
+          <button type="button" class="monument-card" aria-haspopup="dialog" data-detail="1">
+            <span class="bold card-title">秦泰山刻石</span>
+            <span class="card-text">李斯小篆遗存，仅存十余字，见证秦代大一统的文字与礼制。</span>
+          </button>
+          <button type="button" class="monument-card" aria-haspopup="dialog" data-detail="2">
+            <span class="bold card-title">汉柏院</span>
+            <span class="card-text">两千余年古柏，相传汉武帝亲手栽植，古树与碑刻共存一院。</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="history" class="history">
+        <div class="wrap history-inner">
+          <h2 class="bold history-title">从封禅到朝山<br />一座山的精神仪式</h2>
+          <p class="history-text">古人以山为证，以天地为礼。泰山文化中的“登”与“望”，不仅是一次身体的抵达，更是人与自然、人与历史的一次对话。</p>
+          <div class="timeline">
+            <button type="button" class="era" aria-haspopup="dialog" data-detail="3">
+              <span class="bold era-name">先秦</span>
+              <span class="era-text">泰山成为祭祀天地的神圣聚集地</span>
+            </button>
+            <button type="button" class="era" aria-haspopup="dialog" data-detail="4">
+              <span class="bold era-name">秦汉</span>
+              <span class="era-text">帝王登临泰山封禅，礼制逐渐成熟</span>
+            </button>
+            <button type="button" class="era" aria-haspopup="dialog" data-detail="5">
+              <span class="bold era-name">唐宋</span>
+              <span class="era-text">岱庙扩建，碑刻、壁画大量留存</span>
+            </button>
+            <button type="button" class="era" aria-haspopup="dialog" data-detail="6">
+              <span class="bold era-name">明清</span>
+              <span class="era-text">古建多次修缮，形成如今完整格局</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div id="view" class="panorama">
+        <img src="images/summit-sunset-panorama.png" alt="日出映照泰山山巅" class="panorama-photo" data-pic />
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div class="footer-row">
+          <div class="inter footer-text">
+            <p>Copyright 2015-2016</p>
+            <p>泰山风景名胜区管理委员会版权所有 <a class="tel" href="tel:053896008888">泰山服务热线:0538-96008888</a></p>
+            <p>@鲁公网安备 37091102000332号</p>
+            <p>鲁ICP备10023199号-2　网站识别码:3709000014</p>
+          </div>
+          <img src="images/website-certification-badges.png" alt="政府网站标识" class="badges" data-pic />
+        </div>
+        <div class="footer-line-wrap"><img src="images/footer-divider.svg" alt="" class="footer-line" /></div>
+      </div>
+    </footer>
+
+    <dialog id="dialog" class="detail-dialog" aria-labelledby="detail-title">
+      <h2 id="detail-title" class="bold detail-title"></h2>
+      <p id="detail-1" class="detail-p detail-p1"></p>
+      <p id="detail-2" class="detail-p detail-p2"></p>
+      <form method="dialog"><button autofocus class="detail-close">关闭</button></form>
+    </dialog>
+  </div>
+
+  <script>
+    (function () {
+      // ===== 数据（点击卡片 / 时间线后弹窗里显示的内容）=====
+      var details = [
+        ['天贶殿', '岱庙主殿，中国古代三大宫殿式建筑之一，巨幅壁画《泰山神启跸回銮图》保存至今。', '参观时可留意壁画中的仪仗队列，以及大殿屋顶与檐下的彩绘。'],
+        ['秦泰山刻石', '李斯小篆遗存，仅存十余字，见证秦代大一统的文字与礼制。', '观察残存小篆的线条与字形，体会秦代刻石的书法特色。'],
+        ['汉柏院', '两千余年古柏，相传汉武帝亲手栽植，古树与碑刻共存一院。', '古柏与碑刻相映，可以在这里一同观赏院落与古树。'],
+        ['先秦', '泰山成为祭祀天地的神圣聚集地', '在帝王封禅形成定制之前，泰山已是祭祀山川、祈求福佑的重要场所。'],
+        ['秦汉', '帝王登临泰山封禅，礼制逐渐成熟', '秦始皇与汉武帝的登临，使泰山封禅成为这一时期的重要礼仪。'],
+        ['唐宋', '岱庙扩建，碑刻、壁画大量留存', '岱庙的殿宇、碑刻和壁画，留下了这一时期祭祀与建筑艺术的印记。'],
+        ['明清', '古建多次修缮，形成如今完整格局', '历代修缮延续了岱庙的建筑传统，也保留了不同年代的营造痕迹。']
+      ];
+
+      var dialog = document.getElementById('dialog');
+
+      // ===== 图片加载失败时显示文字占位 =====
+      function fallback(img) {
+        if (!img.parentNode) return;
+        var div = document.createElement('div');
+        div.className = 'picture-fallback ' + img.className;
+        div.setAttribute('role', 'img');
+        div.setAttribute('aria-label', img.alt);
+        div.textContent = '图片暂不可用';
+        img.parentNode.replaceChild(div, img);
+      }
+      document.querySelectorAll('img[data-pic]').forEach(function (img) {
+        if (img.complete && img.naturalWidth === 0) fallback(img);
+        else img.addEventListener('error', function () {fallback(img);});
+      });
+
+      // ===== 导航高亮 =====
+      function setActive(id) {
+        document.querySelectorAll('#main-nav a').forEach(function (a) {
+          if (a.dataset.id === id) a.setAttribute('aria-current', 'location');
+          else a.removeAttribute('aria-current');
+        });
+      }
+      document.querySelectorAll('[data-id]').forEach(function (el) {
+        el.addEventListener('click', function () {setActive(el.dataset.id);});
+      });
+
+      // ===== 弹窗 =====
+      document.querySelectorAll('[data-detail]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var item = details[Number(btn.dataset.detail)];
+          document.getElementById('detail-title').textContent = item[0];
+          document.getElementById('detail-1').textContent = item[1];
+          document.getElementById('detail-2').textContent = item[2];
+          dialog.showModal();
+        });
+      });
+      dialog.addEventListener('click', function (e) {if (e.target === dialog) dialog.close();});
+    })();
+    (function () {
+      if (!('IntersectionObserver' in window)) return;
+
+      var left = '.impression-text, .pill-link, .monuments-note, .monument-card:nth-child(1), .history-text, .era:nth-child(-n+2)';
+      var right = '.temple-frame, .monument-card:nth-child(3), .era:nth-child(n+3)';
+      var up = '.monument-card:nth-child(2)';
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {threshold: 0.1, rootMargin: '0px 0px -60px 0px'});
+
+      function add(selector, className) {
+        document.querySelectorAll(selector).forEach(function (el) {
+          el.classList.add(className);
+          observer.observe(el);
+        });
+      }
+      add(left, 'slide-left');
+      add(right, 'slide-right');
+      add(up, 'slide-up');
+    })();
+  </script>
+  <dialog id="search-dialog" class="detail-dialog" aria-labelledby="search-title">
+    <h2 id="search-title" class="bold detail-title">搜索本页</h2>
+    <input id="search-input" type="search" aria-label="搜索关键词" placeholder="输入古迹或朝代"
+      style="width:100%;min-height:44px;margin:12px 0;padding:8px;border:1px solid #888">
+    <ul id="search-results"></ul>
+    <form method="dialog"><button class="detail-close" id="search-close">关闭</button></form>
+  </dialog>
+  <script>
+    (function () {
+      var en = false;
+      function $(s) {return document.querySelector(s);}
+      function all(s) {return Array.prototype.slice.call(document.querySelectorAll(s));}
+
+      // [选择器, 英文]；中文原文自动从页面读取
+      var list = [];
+      function add(selector, texts) {
+        all(selector).forEach(function (node, i) {list.push([node, node.innerHTML, texts[i]]);});
+      }
+      add('#main-nav a', ['Home', 'Mount Tai', 'Heritage', 'History', 'Explore']);
+      add('.breadcrumb a', ['Home', 'Heritage']);
+      add('.hero-title', ['Dai Temple and Ancient Architecture']);
+      add('.hero-text', ['Dai Temple was where emperors began their Feng and Shan rites on Mount Tai. It is a treasured example of ancient Chinese architecture.']);
+      add('.impression-title', ['Visit Dai Temple and its ancient halls']);
+      add('.impression-text', ['Dai Temple carries a thousand years of ritual, faith and poetry. Come closer to Mount Tai and its place in Chinese civilization.']);
+      add('.pill-link', ['Explore the monuments']);
+      add('.monuments-note', ['The stone inscriptions of Dai Temple are a historical archive, recording imperial rites and the visits of noted scholars.']);
+      add('.monuments-title', ['Ancient halls among mountains and rivers']);
+      add('.monuments-sub', ['Key monuments']);
+      add('.history-title', ['From imperial rites to pilgrimage<br>A mountain of ceremony']);
+      add('.history-text', ['To climb Mount Tai and gaze from it is a dialogue between people, nature and history.']);
+      add('.detail-close', ['Close', 'Close']);
+
+      // 弹窗内容：[标题, 简介, 补充]，顺序与 data-detail 一致
+      var info = [
+        ['Tiankuang Hall', 'The main hall of Dai Temple, known for its large mural of the Mount Tai deity on procession.', 'Look for the procession in the mural and the painted details under the eaves.'],
+        ['Qin Stone Inscription', 'A surviving work in Li Si’s small seal script, with only about ten characters left.', 'Notice the lines and shapes of the remaining characters.'],
+        ['Han Cypress Courtyard', 'Cypresses over 2,000 years old, said to have been planted by Emperor Wu of Han.', 'The old trees and stone tablets share one courtyard.'],
+        ['Pre-Qin', 'Mount Tai became a sacred place of worship.', 'It was already an important site for offerings before the imperial rites were formalized.'],
+        ['Qin and Han', 'Emperors climbed Mount Tai and the rites matured.', 'Visits by Qin Shi Huang and Emperor Wu made the rites highly significant.'],
+        ['Tang and Song', 'Dai Temple expanded; many inscriptions and murals survive.', 'Its halls, tablets and murals record the art of the period.'],
+        ['Ming and Qing', 'Repeated restoration shaped today’s layout.', 'Restorations continued the building tradition.']
+      ];
+      var items = all('[data-detail]');
+      items.forEach(function (btn) {
+        var d = info[Number(btn.dataset.detail)];
+        add('[data-detail="' + btn.dataset.detail + '"] > span:first-child', [d[0]]);
+        add('[data-detail="' + btn.dataset.detail + '"] > span:last-child', [d[1]]);
+        btn.addEventListener('click', function () {
+          if (!en) return;
+          $('#detail-title').textContent = d[0];
+          $('#detail-1').textContent = d[1];
+          $('#detail-2').textContent = d[2];
+        });
+      });
+      var crumb = $('.breadcrumb').lastChild;
+      var crumbZh = crumb.textContent;
+
+      $('#lang-btn').addEventListener('click', function () {
+        en = !en;
+        document.documentElement.lang = $('#home').lang = en ? 'en' : 'zh-CN';
+        list.forEach(function (row) {row[0].innerHTML = en ? row[2] : row[1];});
+        crumb.textContent = en ? ' / Dai Temple' : crumbZh;
+        this.setAttribute('aria-label', en ? '切换到中文' : 'Switch to English');
+        $('#search-btn').setAttribute('aria-label', en ? 'Search' : '搜索');
+      });
+
+      var box = $('#search-dialog'), input = $('#search-input'), results = $('#search-results');
+      function render() {
+        var q = input.value.trim().toLowerCase();
+        results.innerHTML = '';
+        items.forEach(function (btn) {
+          if (btn.textContent.toLowerCase().indexOf(q) === -1) return;
+          var li = document.createElement('li');
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.textContent = btn.firstElementChild.textContent;
+          b.style.cssText = 'width:100%;min-height:44px;text-align:left;cursor:pointer';
+          b.addEventListener('click', function () {box.close(); btn.click();});
+          li.appendChild(b);
+          results.appendChild(li);
+        });
+        if (!results.children.length) results.textContent = en ? 'No results.' : '未找到相关内容。';
+      }
+      $('#search-btn').addEventListener('click', function () {
+        input.value = '';
+        $('#search-title').textContent = en ? 'Search this page' : '搜索本页';
+        input.placeholder = en ? 'Search monuments or eras' : '输入古迹或朝代';
+        input.setAttribute('aria-label', input.placeholder);
+        render();
+        box.showModal();
+        input.focus();
+      });
+      input.addEventListener('input', render);
+      box.addEventListener('click', function (e) {if (e.target === box) box.close();});
+    })();
+  </script>
+</body>
+
+</html>

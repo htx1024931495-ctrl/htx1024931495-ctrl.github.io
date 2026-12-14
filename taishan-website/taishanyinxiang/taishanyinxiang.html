@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <link rel="icon" href="data:,">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>泰山</title>
+  <style>
+    *,
+    ::before,
+    ::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border: 0 solid;
+    }
+
+    html {
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-size: inherit;
+      font-weight: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: inherit;
+    }
+
+    b,
+    strong {
+      font-weight: bolder;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    ul,
+    ol {
+      list-style: none;
+    }
+
+    button,
+    input {
+      font: inherit;
+      color: inherit;
+      background: transparent;
+      border-radius: 0;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @font-face {
+      font-family: "Inter:Regular";
+      src: url("https://static.figma.com/font/Inter_1") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Inter:Semi Bold";
+      src: url("https://static.figma.com/font/Inter_1") format("woff2");
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Noto Sans JP:Bold";
+      src: url("https://static.figma.com/font/NotoSansJP-VF_2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Noto Sans JP:Regular";
+      src: url("https://static.figma.com/font/NotoSansJP-VF_2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Noto Sans KR:Regular";
+      src: url("https://static.figma.com/font/NotoSansKR-VF_2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Noto Sans Math:Regular";
+      src: url("https://static.figma.com/font/NotoSansMath-Regular_1") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Noto Sans SC:Bold";
+      src: url("https://static.figma.com/font/NotoSansSC-VF_2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Noto Sans SC:Regular";
+      src: url("https://static.figma.com/font/NotoSansSC-VF_2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Noto Sans Symbols2:Regular";
+      src: url("https://static.figma.com/font/NotoSansSymbols2-Regular_5") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Noto Sans Symbols:Regular";
+      src: url("https://static.figma.com/font/NotoSansSymbols-VF_2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Noto Sans:Regular";
+      src: url("https://static.figma.com/font/NotoSans-VF_3") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Noto Serif SC:Bold";
+      src: url("https://static.figma.com/font/NotoSerifSC-VF_3") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Noto Serif SC:Regular";
+      src: url("https://static.figma.com/font/NotoSerifSC-VF_3") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+
+    .site {
+      --serif: 'Noto Serif SC:Regular', serif;
+      --bold: 'Noto Serif SC:Bold', serif;
+      --sans: 'Inter:Regular', 'Noto Sans SC:Regular', sans-serif;
+      --semi: 'Inter:Semi Bold', 'Noto Sans SC:Bold', sans-serif;
+      background: #ebe5d6;
+      color: #1f211f;
+      font-family: var(--serif);
+    }
+
+    .wrap {
+      width: 84.72%;
+      max-width: 1440px;
+      margin-inline: auto;
+    }
+
+    .header {
+      background: #1f211f;
+      color: #9e998c;
+      font-family: var(--sans);
+    }
+
+    .header-inner {
+      min-height: 92px;
+      display: flex;
+      align-items: flex-start;
+      gap: clamp(20px, 6.8vw, 98px);
+    }
+
+    .brand {
+      margin-right: auto;
+      padding-top: 18px;
+      display: grid;
+      min-width: 70px;
+    }
+
+    .brand strong {
+      font: 700 26px var(--bold);
+      color: #ede8db;
+    }
+
+    .brand span {
+      font-size: 10px;
+    }
+
+    nav {
+      display: flex;
+      gap: clamp(16px, 3.7vw, 53px);
+    }
+
+    nav a {
+      padding-block: 23px 20px;
+      font-size: 13px;
+      position: relative;
+      white-space: nowrap;
+    }
+
+    nav a[aria-current] {
+      color: #ede8db;
+      font-family: var(--semi);
+      font-weight: 600;
+    }
+
+    nav a[aria-current]::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0;
+      margin: auto;
+      width: 40px;
+      height: 2px;
+      background: #8f261c;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid #bc7053;
+      outline-offset: 4px;
+    }
+
+    .search-toggle,
+    .language {
+      min-width: 44px;
+      min-height: 44px;
+      margin-top: 19px;
+    }
+
+    .search-toggle {
+      color: #ede8db;
+      font: 23px var(--serif);
+    }
+
+    .language {
+      font-size: 11px;
+    }
+
+    .hero {
+      background: #2b2e29;
+      color: #ede8db;
+    }
+
+    .hero-grid,
+    .landscape-grid,
+    .scenery-grid {
+      display: grid;
+      justify-content: space-between;
+    }
+
+    .hero-grid {
+      grid-template-columns: 55% 40.82%;
+      padding-block: clamp(38px, 4.03vw, 58px) clamp(55px, 8.2vw, 118px);
+    }
+
+    .eyebrow,
+    .signature,
+    .read-more {
+      font: 600 12px var(--semi);
+      color: #8f261c;
+    }
+
+    .hero .eyebrow {
+      font-size: 13px;
+    }
+
+    h1,
+    h2 {
+      font-family: var(--bold);
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: clamp(34px, 3.75vw, 54px);
+      line-height: 1.45;
+      margin-top: clamp(20px, 2.2vw, 32px);
+    }
+
+    h2 {
+      font-size: clamp(24px, 2.36vw, 34px);
+      line-height: 1.45;
+    }
+
+    .hero-intro {
+      font-size: 18px;
+      color: #ded6c4;
+      margin-top: clamp(26px, 3.15vw, 46px);
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .signature {
+      color: #d6c4a1;
+      font-size: 11px;
+      margin-top: auto;
+      padding-top: 48px;
+    }
+
+    .picture {
+      display: block;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      background: #514d40;
+      align-self: start;
+    }
+
+    .picture img,
+    .panorama img {
+      position: absolute;
+      max-width: none;
+    }
+
+    .photo-fallback {
+      display: grid;
+      place-items: center;
+      background: #514d40;
+      color: #fff;
+      min-height: 100%;
+    }
+
+    .summit {
+      aspect-ratio: 498 / 541;
+      margin-top: clamp(10px, 2.29vw, 33px);
+    }
+
+    .summit img {
+      width: 100%;
+      height: 122.69%;
+      top: -22.62%;
+    }
+
+    .landscape-grid {
+      grid-template-columns: 59% 37.62%;
+      padding-block: clamp(24px, 2.29vw, 33px);
+    }
+
+    .landscape-copy {
+      display: grid;
+      grid-template-rows: 24% 47% auto;
+      padding-top: clamp(20px, 3.13vw, 45px);
+    }
+
+    .description {
+      font-size: 16px;
+      color: #615e57;
+      margin-top: 12px;
+    }
+
+    .landscape-note {
+      color: #000;
+      font-size: 20px;
+      line-height: 1.44;
+      max-width: 384px;
+      margin-left: 13px;
+    }
+
+    .cliffs {
+      aspect-ratio: 459 / 681;
+    }
+
+    .cliffs img {
+      width: 100%;
+      height: 145.41%;
+      top: -3.84%;
+    }
+
+    .scenery {
+      background: #1f211f;
+      color: #ede8db;
+    }
+
+    .scenery-grid {
+      grid-template-columns: 32.05% 60%;
+      padding-block: clamp(36px, 4.38vw, 63px) clamp(34px, 3.4vw, 49px);
+    }
+
+    .scenery-grid .eyebrow {
+      margin-left: 10px;
+    }
+
+    .seasons {
+      aspect-ratio: 391 / 406;
+      margin-top: 24px;
+    }
+
+    .seasons img {
+      width: 103.4%;
+      height: 132.56%;
+      left: -1.7%;
+      top: -14.15%;
+    }
+
+    .scenery-copy {
+      text-align: right;
+      padding-block: clamp(16px, 4vw, 58px) clamp(14px, 3.1vw, 45px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .scenery-note {
+      font-size: 22px;
+      color: #ded6c4;
+    }
+
+    .spirit {
+      background: #ded6c4;
+    }
+
+    .spirit-inner {
+      padding-block: clamp(38px, 5.42vw, 78px) clamp(34px, 7vw, 101px);
+    }
+
+    .spirit h2 {
+      margin-top: 14px;
+    }
+
+    .spirit-note {
+      margin: clamp(24px, 3.4vw, 49px) 0 0 auto;
+      max-width: 515px;
+      font: 20px/1.25 var(--sans);
+      letter-spacing: 1.6px;
+      text-align: right;
+      color: #4d4a45;
+    }
+
+    .read-more {
+      white-space: pre-wrap;
+      font-size: 14px;
+      min-height: 44px;
+      margin-top: clamp(12px, 1.55vw, 22px);
+    }
+
+    .panorama {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 1440 / 304;
+      background: #1f211f;
+    }
+
+    .panorama img {
+      width: 100%;
+      height: 355.26%;
+      top: -128.95%;
+      object-fit: cover;
+    }
+
+    .panorama a {
+      position: absolute;
+      right: 7.64%;
+      bottom: 0;
+      min-height: 44px;
+      display: grid;
+      place-items: center;
+      padding-inline: 12px;
+      background: #212a26;
+      color: #ede8db;
+      font: 11px var(--sans);
+    }
+
+    .footer-base {
+      background: #212a26;
+      color: white;
+      padding-block: 28px 20px;
+      font: 16px/19.5px var(--sans);
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .footer-row img {
+      width: 27.3%;
+    }
+
+    .footer-line {
+      display: block;
+      margin-top: 28px;
+    }
+
+    dialog {
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      width: min(92vw, 680px);
+      max-height: 90dvh;
+      overflow: auto;
+      padding: 20px;
+      color: #1f211f;
+      background: #ebe5d6;
+      border: 1px solid #615e57;
+    }
+
+    dialog::backdrop {
+      background: rgb(0 0 0 / .72);
+    }
+
+    .dialog-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    dialog button,
+    dialog li a {
+      min-height: 44px;
+      min-width: 44px;
+    }
+
+    dialog li a {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: underline;
+    }
+
+    dialog input {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px;
+      border: 1px solid #615e57;
+    }
+
+    .gallery-photo {
+      width: 100%;
+      max-height: 64dvh;
+      object-fit: contain;
+    }
+
+    @media (max-width: 900px) {
+      .header-inner {
+        flex-wrap: wrap;
+        gap: 0;
+      }
+
+      .header nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0 12px;
+      }
+
+      nav a {
+        padding-block: 12px;
+        min-height: 44px;
+      }
+
+      .landscape-copy {
+        grid-template-rows: auto;
+        gap: 20px;
+        padding-top: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        width: 89%;
+      }
+
+      .hero-grid,
+      .landscape-grid,
+      .scenery-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .summit,
+      .cliffs,
+      .seasons {
+        max-width: 470px;
+      }
+
+      .scenery-copy,
+      .spirit-note {
+        text-align: left;
+      }
+
+      .landscape-note {
+        margin-left: 0;
+      }
+
+      .panorama {
+        min-height: 120px;
+      }
+
+      .footer-row {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .footer-row img {
+        width: min(100%, 334px);
+      }
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+    }
+
+    .gallery-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    main {
+      overflow-x: clip;
+    }
+
+    .slide-left,
+    .slide-right {
+      opacity: 0;
+      transition: opacity .9s ease, translate .9s ease;
+    }
+
+    .slide-left {
+      translate: -80px 0;
+    }
+
+    .slide-right {
+      translate: 80px 0;
+    }
+
+    .slide-left.show,
+    .slide-right.show {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    #impression,
+    #landscape,
+    #scenery,
+    #spirit {
+      scroll-margin-top: 92px;
+    }
+  </style>
+  <style id="ts-nav">
+    html body .ts-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: block;
+      width: 100%;
+      height: 92px;
+      min-height: 0;
+      padding: 0;
+      background: #1f211f;
+      color: #ede8db;
+      font: 400 13px/1.5 "Inter:Regular", "Noto Sans SC:Regular", sans-serif;
+      letter-spacing: normal
+    }
+
+    html body .ts-header * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      line-height: 1.5;
+      letter-spacing: normal;
+      text-shadow: none
+    }
+
+    html body .ts-header .ts-inner {
+      display: flex;
+      align-items: center;
+      width: 85%;
+      max-width: 1440px;
+      height: 92px;
+      margin: 0 auto;
+      gap: 2vw
+    }
+
+    html body .ts-header .ts-brand {
+      display: flex;
+      flex-direction: column;
+      margin-right: auto;
+      color: #ede8db;
+      text-decoration: none
+    }
+
+    html body .ts-header .ts-brand b {
+      font: 700 26px/1.3 "Noto Serif SC:Bold", serif
+    }
+
+    html body .ts-header .ts-brand small {
+      font-size: 10px;
+      color: #9e998c
+    }
+
+    html body .ts-header .ts-menu {
+      display: flex;
+      gap: clamp(4px, 2vw, 32px)
+    }
+
+    html body .ts-header .ts-link,
+    html body .ts-header .ts-tool {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      min-height: 0;
+      border: 0;
+      background: none;
+      color: #9e998c;
+      font: 400 13px/1.5 "Inter:Regular", "Noto Sans SC:Regular", sans-serif;
+      white-space: nowrap;
+      text-decoration: none;
+      cursor: pointer
+    }
+
+    html body .ts-header .ts-link {
+      min-width: 72px
+    }
+
+    html body .ts-header .ts-link:hover,
+    html body .ts-header .ts-link[aria-current] {
+      color: #ede8db
+    }
+
+    html body .ts-header .ts-link[aria-current]::after {
+      content: "";
+      position: absolute;
+      inset: auto auto 0 50%;
+      translate: none;
+      transform: none;
+      width: 40px;
+      height: 2px;
+      margin-left: -20px;
+      background: #8f261c
+    }
+
+    html body .ts-header .ts-tools {
+      display: flex;
+      width: 108px;
+      justify-content: flex-end;
+      gap: 4px
+    }
+
+    html body .ts-header .ts-search {
+      width: 44px;
+      font-size: 23px;
+      color: #ede8db
+    }
+
+    html body .ts-header .ts-lang {
+      width: 60px;
+      font-size: 11px
+    }
+
+    section[id],
+    #view,
+    #panorama {
+      scroll-margin-top: 92px
+    }
+
+    @media(max-width:850px) {
+
+      html body .ts-header,
+      html body .ts-header .ts-inner {
+        height: 112px
+      }
+
+      html body .ts-header .ts-inner {
+        width: 92%;
+        flex-wrap: wrap;
+        align-content: center;
+        gap: 0
+      }
+
+      html body .ts-header .ts-menu {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 0
+      }
+
+      html body .ts-header .ts-link {
+        min-width: 0
+      }
+
+      section[id],
+      #view,
+      #panorama {
+        scroll-margin-top: 112px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="top" lang="zh-CN" class="site">
+    <header class="ts-header">
+      <div class="ts-inner">
+        <a class="ts-brand" href="#top" data-id="top"><b>泰山</b><small>TAISHAN</small></a>
+        <nav class="ts-menu" id="main-nav" aria-label="主导航" data-label-zh="主导航" data-label-en="Main navigation">
+          <a class="ts-link" href="../shouye/shouye.html" data-zh="首页" data-en="Home">首页</a>
+          <a class="ts-link" href="taishanyinxiang.html" aria-current="page" data-zh="泰山印象"
+            data-en="Impression">泰山印象</a>
+          <a class="ts-link" href="../wenhuayichan/wenhuayichan.html" data-zh="文化遗产" data-en="Heritage">文化遗产</a>
+          <a class="ts-link" href="../lishirenwu/lishirenwu.html" data-zh="历史人物" data-en="History">历史人物</a>
+          <a class="ts-link" href="../yunyoutaishan/yunyoutaishan.html" data-zh="云游泰山" data-en="Explore">云游泰山</a>
+        </nav>
+        <div class="ts-tools">
+          <button class="ts-tool ts-search" id="search-btn" type="button" aria-label="搜索" data-label-zh="搜索"
+            data-label-en="Search">⌕</button>
+          <button class="ts-tool ts-lang" id="lang-btn" type="button" aria-label="Switch to English"
+            data-label-zh="Switch to English" data-label-en="切换到中文" aria-pressed="false">中 / EN</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="impression" class="hero">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">01&nbsp; · &nbsp;MOUNTAIN IMPRESSION</p>
+            <h1><span data-zh="巍巍岱宗" data-en="Majestic Mount Tai">巍巍岱宗</span><br /><span data-zh="自然与人文的交汇"
+                data-en="Where nature and culture meet">自然与人文的交汇</span></h1>
+            <p class="hero-intro" data-zh="从雄奇山势到千年古道，走近泰山的自然肌理与精神气象。"
+              data-en="From dramatic peaks to ancient paths, explore the landscape and spirit of Mount Tai.">
+              从雄奇山势到千年古道，走近泰山的自然肌理与精神气象。</p>
+            <p class="signature">TAISHAN&nbsp; / &nbsp;CULTURE&nbsp; / &nbsp;HERITAGE</p>
+          </div>
+          <button type="button" class="picture summit" data-photo="0" aria-label="放大：泰山山顶与登山人群"
+            data-label-zh="放大：泰山山顶与登山人群" data-label-en="Enlarge: Mount Tai summit">
+            <img src="images/summit-with-visitors.png" alt="泰山山顶与登山人群" data-alt-zh="泰山山顶与登山人群"
+              data-alt-en="Mount Tai summit" />
+          </button>
+        </div>
+      </section>
+
+      <section id="landscape" class="landscape">
+        <div class="wrap landscape-grid">
+          <div class="landscape-copy">
+            <p class="eyebrow">01 / LANDSCAPE</p>
+            <div>
+              <h2 data-zh="山岳地貌 · 一山见天地" data-en="Landscape · A mountain shaped by time">山岳地貌 · 一山见天地</h2>
+              <p class="description" data-zh="泰山由古老岩层与漫长地质演变塑造，山体雄浑，峰峦层叠。"
+                data-en="Ancient rock and geological change shaped Mount Tai’s imposing slopes and layered peaks.">
+                泰山由古老岩层与漫长地质演变塑造，山体雄浑，峰峦层叠。</p>
+            </div>
+            <p class="landscape-note" data-zh="山岳并非孤峰，而是地壳运动、流水侵蚀与自然风化共同塑造的地貌系统。陡峭的山脊、深邃的峡谷与层叠的岩石纹理，构成了大地最具力量感的空间秩序。"
+              data-en="Mount Tai is more than a solitary peak. Tectonic movement, erosion and weathering carved its steep ridges, deep valleys and layered rock.">
+              山岳并非孤峰，而是地壳运动、流水侵蚀与自然风化共同塑造的地貌系统。陡峭的山脊、深邃的峡谷与层叠的岩石纹理，构成了大地最具力量感的空间秩序。</p>
+          </div>
+          <button type="button" class="picture cliffs" data-photo="1" aria-label="放大：泰山层叠的岩壁与松林"
+            data-label-zh="放大：泰山层叠的岩壁与松林" data-label-en="Enlarge: Cliffs and pines">
+            <img src="images/cliffs-and-pines.png" alt="泰山层叠的岩壁与松林" data-alt-zh="泰山层叠的岩壁与松林"
+              data-alt-en="Cliffs and pines" />
+          </button>
+        </div>
+      </section>
+
+      <section id="scenery" class="scenery">
+        <div class="wrap scenery-grid">
+          <div>
+            <p class="eyebrow">02 / SCENERY</p>
+            <button type="button" class="picture seasons" data-photo="2" aria-label="放大：泰山四时景观"
+              data-label-zh="放大：泰山四时景观" data-label-en="Enlarge: Mount Tai through the seasons">
+              <img src="images/four-seasons-collage.png" alt="泰山四时景观" data-alt-zh="泰山四时景观"
+                data-alt-en="Mount Tai through the seasons" />
+            </button>
+          </div>
+          <div class="scenery-copy">
+            <div>
+              <h2 data-zh="四时景观 · 山中有四季" data-en="Scenery · Four seasons on the mountain">四时景观 · 山中有四季</h2>
+              <p class="description" data-zh="春日新绿、夏日云海、秋日层林、冬日雪霁，呈现不同的岱宗气象。"
+                data-en="Spring greenery, summer cloud seas, autumn forests and winter snow each reveal a different Mount Tai.">
+                春日新绿、夏日云海、秋日层林、冬日雪霁，呈现不同的岱宗气象。</p>
+            </div>
+            <p class="scenery-note"><span data-zh="从山川形胜到人文遗存，"
+                data-en="From natural wonders to cultural landmarks,">从山川形胜到人文遗存，</span><br /><span
+                data-zh="每一处细节都连接着一段历史。" data-en="every detail connects to a piece of history.">每一处细节都连接着一段历史。</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="spirit" class="spirit">
+        <div class="wrap spirit-inner">
+          <p class="eyebrow">03 / SPIRIT</p>
+          <h2 data-zh="五岳独尊 · 精神坐标" data-en="Foremost of the Five Peaks · A spiritual landmark">五岳独尊 · 精神坐标</h2>
+          <p class="description" data-zh="泰山不仅是地理意义上的高山，也承载着中华文化中对天地、秩序与生命的理解。"
+            data-en="Beyond its height, Mount Tai embodies Chinese ideas about heaven, earth, order and life.">
+            泰山不仅是地理意义上的高山，也承载着中华文化中对天地、秩序与生命的理解。</p>
+          <p class="spirit-note"
+            data-zh="泰山自上古便被奉为天地相通之所，封禅礼制在此延续千年。它早已超越山体本身，成为华夏文明里稳固的精神坐标。人们登岱观天地、察时序，在山河俯仰之间安放敬畏与期许，山岳承载的，是民族对秩序、信仰与生生不息的文化想象。"
+            data-en="Since ancient times, Mount Tai has been revered as a meeting place of heaven and earth. Imperial rituals continued here for centuries, and generations of visitors have climbed its paths to reflect on the natural world and their place in it.">
+            泰山自上古便被奉为天地相通之所，封禅礼制在此延续千年。它早已超越山体本身，成为华夏文明里稳固的精神坐标。人们登岱观天地、察时序，在山河俯仰之间安放敬畏与期许，山岳承载的，是民族对秩序、信仰与生生不息的文化想象。
+          </p>
+          <button type="button" id="read-btn" class="read-more" data-zh="继续阅读  →" data-en="Continue reading  →">继续阅读
+            →</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="panorama">
+        <img src="images/summit-sunset-panorama.png" alt="日出时的泰山山脊" data-alt-zh="日出时的泰山山脊"
+          data-alt-en="Sunrise over Mount Tai" />
+        <a href="#top" data-id="top" data-zh="↑ 返回顶部" data-en="↑ Back to top">↑ 返回顶部</a>
+      </div>
+      <div class="footer-base">
+        <div class="wrap">
+          <div class="footer-row">
+            <div>Copyright 2015-2016<br />泰山风景名胜区管理委员会版权所有　　<a
+                href="tel:053896008888">泰山服务热线:0538-96008888</a><br />@鲁公网安备 37091102000332号<br />鲁ICP备10023199号-2　
+              网站识别码:3709000014</div>
+            <img src="images/website-certification-badges.png" alt="网站认证标识" />
+          </div>
+          <img src="images/footer-divider.svg" alt="" class="footer-line" />
+        </div>
+      </div>
+    </footer>
+
+    <dialog id="dialog" aria-labelledby="dialog-title">
+      <div class="dialog-heading">
+        <h2 id="dialog-title"></h2>
+        <button type="button" id="dialog-close" aria-label="关闭">×</button>
+      </div>
+      <div id="panel-search" hidden>
+        <input id="search-input" type="search" aria-label="搜索词" placeholder="搜索本页内容" />
+        <ul id="search-results"></ul>
+        <p id="search-empty" role="status" hidden></p>
+      </div>
+      <p id="panel-read" hidden></p>
+      <div id="panel-gallery" hidden>
+        <div id="gallery-photo"></div>
+        <div class="gallery-nav">
+          <button type="button" id="gallery-prev"></button>
+          <span id="gallery-count"></span>
+          <button type="button" id="gallery-next"></button>
+        </div>
+      </div>
+    </dialog>
+  </div>
+
+  <script>
+    (function () {
+      // ===== 数据 =====
+      var sections = [
+        ['top', '首页', 'Home'],
+        ['impression', '泰山印象', 'Impression'],
+        ['landscape', '文化遗产', 'Heritage'],
+        ['spirit', '历史人物', 'History'],
+        ['scenery', '云游泰山', 'Explore']
+      ];
+      var photos = [
+        ['summit-with-visitors.png', '泰山山顶与登山人群', 'Mount Tai summit'],
+        ['cliffs-and-pines.png', '泰山层叠的岩壁与松林', 'Cliffs and pines'],
+        ['four-seasons-collage.png', '泰山四时景观', 'Mount Tai through the seasons']
+      ];
+      var readZh = '古代帝王在泰山举行封禅仪式，登山祭天，在山下祭地。今天，沿古道而行，仍可通过碑刻、庙宇与石阶，看到历代登山者留下的痕迹。';
+      var readEn = 'Ancient emperors ascended Mount Tai to make offerings to heaven and honored the earth at its base. Today, inscriptions, temples and stone steps still bear witness to the generations who climbed before us.';
+
+      // ===== 元素 =====
+      var english = false;
+      var galleryIndex = 0;
+      var site = document.getElementById('top');
+      var dialog = document.getElementById('dialog');
+      var title = document.getElementById('dialog-title');
+      var closeBtn = document.getElementById('dialog-close');
+      var searchBtn = document.getElementById('search-btn');
+      var langBtn = document.getElementById('lang-btn');
+      var panelSearch = document.getElementById('panel-search');
+      var panelRead = document.getElementById('panel-read');
+      var panelGallery = document.getElementById('panel-gallery');
+      var input = document.getElementById('search-input');
+      var results = document.getElementById('search-results');
+      var empty = document.getElementById('search-empty');
+
+      function t(zh, en) {return english ? en : zh;}
+
+      // ===== 图片加载失败时显示文字占位 =====
+      function fallback(img) {
+        if (!img.parentNode) return;
+        var alt = img.alt;
+        var span = document.createElement('span');
+        span.setAttribute('role', 'img');
+        span.setAttribute('aria-label', alt);
+        span.className = 'photo-fallback ' + img.className;
+        span.textContent = alt || '图片暂不可用';
+        if (img.dataset.altZh) {span.dataset.altZh = img.dataset.altZh; span.dataset.altEn = img.dataset.altEn;}
+        img.parentNode.replaceChild(span, img);
+      }
+      document.querySelectorAll('img').forEach(function (img) {
+        if (img.complete && img.naturalWidth === 0) fallback(img);
+        else img.addEventListener('error', function () {fallback(img);});
+      });
+
+      // ===== 导航高亮 =====
+      function setActive(id) {
+        document.querySelectorAll('#main-nav a').forEach(function (a) {
+          if (a.dataset.id === id) a.setAttribute('aria-current', 'location');
+          else a.removeAttribute('aria-current');
+        });
+      }
+      document.querySelectorAll('[data-id]').forEach(function (el) {
+        el.addEventListener('click', function () {setActive(el.dataset.id);});
+      });
+
+      // ===== 中 / EN 切换 =====
+      function applyLang() {
+        site.lang = english ? 'en' : 'zh-CN';
+        langBtn.setAttribute('aria-pressed', String(english));
+        document.querySelectorAll('[data-zh]').forEach(function (el) {
+          el.textContent = t(el.dataset.zh, el.dataset.en);
+        });
+        document.querySelectorAll('[data-label-zh]').forEach(function (el) {
+          el.setAttribute('aria-label', t(el.dataset.labelZh, el.dataset.labelEn));
+        });
+        document.querySelectorAll('[data-alt-zh]').forEach(function (el) {
+          var text = t(el.dataset.altZh, el.dataset.altEn);
+          if (el.tagName === 'IMG') el.alt = text;
+          else {el.setAttribute('aria-label', text); el.textContent = text;}
+        });
+      }
+      langBtn.addEventListener('click', function () {english = !english; applyLang();});
+
+      // ===== 弹窗 =====
+      function showPanel(name) {
+        panelSearch.hidden = name !== 'search';
+        panelRead.hidden = name !== 'read';
+        panelGallery.hidden = name !== 'gallery';
+        closeBtn.setAttribute('aria-label', t('关闭', 'Close'));
+        if (!dialog.open) dialog.showModal();
+      }
+
+      function renderResults() {
+        var q = input.value.trim().toLowerCase();
+        var matches = sections.filter(function (row) {
+          return row.some(function (v) {return v.toLowerCase().indexOf(q) !== -1;});
+        });
+        results.innerHTML = '';
+        matches.forEach(function (row) {
+          var li = document.createElement('li');
+          var a = document.createElement('a');
+          a.href = '#' + row[0];
+          a.textContent = t(row[1], row[2]);
+          a.addEventListener('click', function () {setActive(row[0]); dialog.close();});
+          li.appendChild(a);
+          results.appendChild(li);
+        });
+        empty.textContent = t('没有找到相关内容。', 'No matching sections.');
+        empty.hidden = matches.length > 0;
+      }
+
+      function openSearch() {
+        title.textContent = t('搜索泰山', 'Search Mount Tai');
+        input.value = '';
+        input.setAttribute('aria-label', t('搜索词', 'Search terms'));
+        input.placeholder = t('搜索本页内容', 'Search this page');
+        renderResults();
+        showPanel('search');
+        input.focus();
+      }
+
+      function openRead() {
+        title.textContent = t('封禅与泰山', 'Imperial rites and Mount Tai');
+        panelRead.textContent = t(readZh, readEn);
+        showPanel('read');
+      }
+
+      function renderGallery(index) {
+        galleryIndex = (index + photos.length) % photos.length;
+        var p = photos[galleryIndex];
+        var alt = t(p[1], p[2]);
+        title.textContent = alt;
+        var box = document.getElementById('gallery-photo');
+        box.innerHTML = '';
+        var img = new Image();
+        img.className = 'gallery-photo';
+        img.alt = alt;
+        img.addEventListener('error', function () {fallback(img);});
+        img.src = 'images/' + p[0];
+        box.appendChild(img);
+        document.getElementById('gallery-prev').textContent = t('← 上一张', '← Previous');
+        document.getElementById('gallery-next').textContent = t('下一张 →', 'Next →');
+        document.getElementById('gallery-count').textContent = (galleryIndex + 1) + ' / ' + photos.length;
+      }
+
+      function openGallery(index) {
+        renderGallery(index);
+        showPanel('gallery');
+      }
+
+      searchBtn.addEventListener('click', openSearch);
+      input.addEventListener('input', renderResults);
+      document.getElementById('read-btn').addEventListener('click', openRead);
+      document.querySelectorAll('.picture').forEach(function (btn) {
+        btn.addEventListener('click', function () {openGallery(Number(btn.dataset.photo));});
+      });
+      document.getElementById('gallery-prev').addEventListener('click', function () {renderGallery(galleryIndex - 1);});
+      document.getElementById('gallery-next').addEventListener('click', function () {renderGallery(galleryIndex + 1);});
+      closeBtn.addEventListener('click', function () {dialog.close();});
+    })();
+    (function () {
+      if (!('IntersectionObserver' in window)) return;
+
+      var left = '.hero-intro, .signature, .landscape .description, .landscape-note, .seasons, .spirit .description, .read-more';
+      var right = '.summit, .cliffs, .scenery .description, .scenery-note, .spirit-note';
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {threshold: 0.1, rootMargin: '0px 0px -60px 0px'});
+
+      function add(selector, className) {
+        document.querySelectorAll(selector).forEach(function (el) {
+          el.classList.add(className);
+          observer.observe(el);
+        });
+      }
+      add(left, 'slide-left');
+      add(right, 'slide-right');
+    })();
+  </script>
+</body>
+
+</html>
